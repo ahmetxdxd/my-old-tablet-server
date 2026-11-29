@@ -119,6 +119,7 @@ class RuleTests(helpers.ConfigDirCase):
         engine.check()
         self.assertEqual(sorted(sent), ["app_in_front Blender.exe", "camera_in_use camera", "mic_in_use microphone", "music_playing A - Song"])
 
+    @unittest.skipIf(os.name == "nt", "reads Linux /proc; Windows asks the registry")
     def test_sense_on_fake_proc(self):
         from mytablet import pcsense
         tmp = tempfile.mkdtemp()
