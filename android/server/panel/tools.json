@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "tools": [
+    {"id": "hermes", "title": "Hermes Agent", "icon": "👾", "side": "tablet", "widget": "hermes", "cli": "tablet tool hermes",
+     "summary": "The AI agent that runs on the tablet: mail, scheduled tasks and tools.",
+     "fields": [
+       {"key": "provider", "label": "AI service", "type": "select", "values": ["groq", "openai", "nous", "custom"], "default": "groq"},
+       {"key": "url", "label": "Server address (custom service only)", "type": "text", "default": ""},
+       {"key": "api_key", "label": "API key", "type": "secret"},
+       {"key": "autostart", "label": "Start the gateway at boot (about 150 MB)", "type": "bool", "default": true},
+       {"key": "approval", "label": "Ask before Hermes acts on the device", "type": "bool", "default": true, "locked": true}],
+     "actions": [
+       {"id": "install", "label": "Install"},
+       {"id": "start", "label": "Start"},
+       {"id": "stop", "label": "Stop"},
+       {"id": "restart", "label": "Restart"},
+       {"id": "doctor", "label": "Run doctor"},
+       {"id": "logs", "label": "Show log"}]},
+
+    {"id": "mail", "title": "Hermes mail", "icon": "✉", "side": "tablet", "widget": "inbox", "cli": "tablet tool mail",
+     "summary": "Checks a mailbox over IMAP; Hermes summarizes and drafts replies.",
+     "fields": [
+       {"key": "enabled", "label": "Check mail", "type": "bool", "default": false},
+       {"key": "imap_host", "label": "IMAP server", "type": "text", "default": "imap.gmail.com"},
+       {"key": "imap_port", "label": "IMAP port", "type": "int", "min": 1, "max": 65535, "default": 993},
+       {"key": "smtp_host", "label": "SMTP server (for replies)", "type": "text", "default": "smtp.gmail.com"},
+       {"key": "smtp_port", "label": "SMTP port", "type": "int", "min": 1, "max": 65535, "default": 465},
+       {"key": "user", "label": "Address", "type": "text", "default": ""},
+       {"key": "password", "label": "Password or app password", "type": "secret"},
+       {"key": "folder", "label": "Folder", "type": "text", "default": "INBOX"},
+       {"key": "interval", "label": "Check every (minutes)", "type": "int", "min": 1, "max": 240, "default": 10},
+       {"key": "summary_style", "label": "Summary style", "type": "select", "values": ["short", "bullets", "detailed"], "default": "short"},
+       {"key": "confirm_send", "label": "Confirm before sending", "type": "bool", "default": true, "locked": true}],
+     "actions": [{"id": "sync", "label": "Check now"}, {"id": "test", "label": "Test login"}]},
+
+    {"id": "tasks", "title": "Hermes tasks", "icon": "📆", "side": "tablet", "widget": "tasks", "cli": "tablet tool tasks",
+     "summary": "Scheduled Hermes jobs (cron).",
+     "fields": [],
+     "actions": [
+       {"id": "add", "label": "Add a task", "args": [
+         {"key": "schedule", "label": "When (e.g. every 2h, 0 9 * * *)", "type": "text"},
+         {"key": "prompt", "label": "What Hermes should do", "type": "textarea"},
+         {"key": "name", "label": "Name", "type": "text"}]},
+       {"id": "refresh", "label": "Reload the list"}]},
+
+    {"id": "jarvis", "title": "Jarvis", "icon": "🎤", "side": "tablet", "widget": "jarvis", "cli": "tablet tool jarvis",
+     "summary": "Voice and chat assistant with the \"Hey Jarvis\" wake word.",
+     "fields": [
+       {"key": "mic", "label": "Listen for the wake word", "type": "bool", "default": false},
+       {"key": "sensitivity", "label": "Wake word sensitivity (%)", "type": "int", "min": 80, "max": 160, "default": 100},
+       {"key": "voice_replies", "label": "Read replies aloud", "type": "bool", "default": false},
+       {"key": "voice", "label": "Voice", "type": "select", "values": ["en-US-GuyNeural", "en-US-JennyNeural", "en-GB-RyanNeural", "en-GB-SoniaNeural"], "default": "en-US-GuyNeural"}],
+     "actions": [
+       {"id": "enroll", "label": "Teach my voice"},
+       {"id": "clear", "label": "Clear the chat", "confirm": "Delete the chat history?"},
+       {"id": "commands", "label": "Offline commands"}]},
+
+    {"id": "linux", "title": "Linux", "icon": "🐧", "side": "tablet", "widget": "serverstatus", "cli": "tablet linux",
+     "summary": "Alpine Linux with SSH and tmux; no root needed.",
+     "fields": [
+       {"key": "services", "label": "Services to start (OpenRC names, rooted tablets)", "type": "text", "default": "sshd crond"},
+       {"key": "ssh_port", "label": "SSH port (tablets without root, 1024 or above)", "type": "int", "min": 1024, "max": 65535, "default": 8022},
+       {"key": "ssh_key", "label": "Add an SSH public key", "type": "textarea", "default": ""},
+       {"key": "allow", "label": "Commands the PC may run (empty: any)", "type": "text", "default": ""}],
+     "actions": [
+       {"id": "install", "label": "Install", "confirm": "Install Linux now? It takes a few minutes and about 30 MB."},
+       {"id": "start", "label": "Start"},
+       {"id": "stop", "label": "Stop"},
+       {"id": "harden", "label": "Key-only SSH", "confirm": "Turn password logins off? You need an SSH key installed."},
+       {"id": "uninstall", "label": "Remove", "confirm": "Remove Linux and everything in it?"}]},
+
+    {"id": "modes", "title": "Server modes", "icon": "🔀", "side": "tablet", "root": true, "widget": "mode", "cli": "tablet mode",
+     "summary": "Server (screen dark), hybrid, or plain Android.",
+     "fields": [
+       {"key": "default", "label": "Mode after boot", "type": "select", "values": ["keep", "linux", "hybrid", "android"], "default": "keep"},
+       {"key": "schedule", "label": "Server mode at night", "type": "bool", "default": false},
+       {"key": "from", "label": "Night starts", "type": "time", "default": "01:00"},
+       {"key": "to", "label": "Night ends", "type": "time", "default": "07:00"}],
+     "actions": [
+       {"id": "linux", "label": "Server", "confirm": "Switch to server mode? The screen goes dark and Android apps stop."},
+       {"id": "hybrid", "label": "Hybrid"},
+       {"id": "android", "label": "Android", "confirm": "Switch to plain Android? Linux services stop."}]},
+
+    {"id": "radio", "title": "Radio", "icon": "📻", "side": "tablet", "widget": "radio", "cli": "tablet radio",
+     "summary": "Internet radio stations.",
+     "fields": [
+       {"key": "stations", "label": "Own stations as Name=address, one per line", "type": "textarea", "default": ""},
+       {"key": "default", "label": "Station the Play button starts", "type": "text", "default": "lofi"},
+       {"key": "sleep", "label": "Sleep timer (minutes, 0: off)", "type": "int", "min": 0, "max": 240, "default": 0}],
+     "actions": [{"id": "play", "label": "Play"}, {"id": "stop", "label": "Stop"}]},
+
+    {"id": "alarm", "title": "Alarm", "icon": "⏰", "side": "tablet", "widget": "alarm", "cli": "tablet tool alarm",
+     "summary": "Wake-up alarms that ring even without the PC.",
+     "fields": [
+       {"key": "alarms", "label": "Alarms as HH:MM days, one per line (days: daily, weekdays, weekend or mon,tue...)", "type": "textarea", "default": ""},
+       {"key": "sound", "label": "Sound (empty: default)", "type": "text", "default": ""},
+       {"key": "volume", "label": "Volume (%)", "type": "int", "min": 10, "max": 100, "default": 90},
+       {"key": "ramp", "label": "Raise the volume over (seconds)", "type": "int", "min": 0, "max": 300, "default": 30},
+       {"key": "snooze", "label": "Snooze (minutes)", "type": "int", "min": 1, "max": 60, "default": 9}],
+     "actions": [{"id": "test", "label": "Ring now"}, {"id": "stop", "label": "Stop"}, {"id": "snooze", "label": "Snooze"}]},
+
+    {"id": "screensaver", "title": "Screensaver", "icon": "🌌", "side": "tablet", "widget": "screensaver", "cli": "tablet screensaver",
+     "summary": "Video screensavers with a clock overlay.",
+     "fields": [
+       {"key": "kind", "label": "Video", "type": "select", "values": ["art", "aquarium", "fireplace", "matrix", "dvd"], "default": "art"},
+       {"key": "path", "label": "Own video file (instead)", "type": "text", "default": ""},
+       {"key": "clock", "label": "Clock on top", "type": "bool", "default": true},
+       {"key": "battery", "label": "Battery on top", "type": "bool", "default": false},
+       {"key": "date", "label": "Date on top", "type": "bool", "default": true},
+       {"key": "idle", "label": "Start after idle minutes (0: never)", "type": "int", "min": 0, "max": 240, "default": 0}],
+     "actions": [{"id": "start", "label": "Start"}, {"id": "stop", "label": "Stop"}]},
+
+    {"id": "cctv", "title": "CCTV", "icon": "📷", "side": "tablet", "widget": "cctv", "cli": "tablet cctv",
+     "summary": "Records the camera to the tablet's storage.",
+     "fields": [
+       {"key": "max_gb", "label": "Storage quota (GB)", "type": "int", "min": 1, "max": 1000, "default": 5},
+       {"key": "seg_min", "label": "Minutes per file", "type": "int", "min": 1, "max": 240, "default": 10},
+       {"key": "schedule", "label": "Record only at night", "type": "bool", "default": false},
+       {"key": "from", "label": "Start", "type": "time", "default": "22:00"},
+       {"key": "to", "label": "Stop", "type": "time", "default": "07:00"}],
+     "actions": [
+       {"id": "start", "label": "Record"},
+       {"id": "stop", "label": "Stop"},
+       {"id": "list", "label": "List files"},
+       {"id": "clean", "label": "Delete all", "confirm": "Delete ALL recorded CCTV videos?"}]},
+
+    {"id": "speakers", "title": "PC speakers", "icon": "🔊", "side": "pc", "widget": "toolstatus", "cli": "tablet speakers",
+     "summary": "Plays the PC's sound on the tablet.",
+     "fields": [
+       {"key": "mode", "label": "Mode", "type": "select", "values": ["direct", "snapcast"], "default": "direct"},
+       {"key": "autostart", "label": "Start with the PC service", "type": "bool", "default": false}],
+     "actions": [{"id": "start", "label": "Start"}, {"id": "stop", "label": "Stop"}]},
+
+    {"id": "secondscreen", "title": "Second screen", "icon": "📺", "side": "pc", "widget": "toolstatus", "cli": "tablet second-screen",
+     "summary": "Uses the tablet as an extra monitor (VNC).",
+     "fields": [
+       {"key": "position", "label": "Position next to the PC monitor", "type": "select", "values": ["right", "left", "top", "bottom"], "default": "right"},
+       {"key": "size", "label": "Resolution (WxH, empty: the tablet's)", "type": "text", "default": ""},
+       {"key": "transport", "label": "Connection", "type": "select", "values": ["auto", "usb", "wifi"], "default": "auto"}],
+     "actions": [{"id": "start", "label": "Start"}, {"id": "stop", "label": "Stop"}]},
+
+    {"id": "player", "title": "YouTube & anime", "icon": "▶", "side": "tablet", "widget": "player", "cli": "tablet yt",
+     "summary": "Plays YouTube audio, videos and anime streams.",
+     "fields": [
+       {"key": "quality", "label": "Video quality", "type": "select", "values": ["360", "480", "720"], "default": "480"},
+       {"key": "app", "label": "Player", "type": "select", "values": ["built-in", "vlc"], "default": "built-in"},
+       {"key": "anime_site", "label": "Anime site the Anime button opens (address)", "type": "text", "default": ""},
+       {"key": "anime_app", "label": "Anime app, opened instead when installed (package name)", "type": "text", "default": ""}],
+     "actions": [{"id": "stop", "label": "Stop all"}, {"id": "update", "label": "Update yt-dlp"}]},
+
+    {"id": "store", "title": "Store", "icon": "🏪", "side": "tablet", "widget": "store", "embed": true, "cli": "tablet store",
+     "summary": "Apps and components with checked downloads.",
+     "fields": [],
+     "actions": [{"id": "refresh", "label": "Reload"}]},
+
+    {"id": "debloat", "title": "Speed & debloat", "icon": "❄", "side": "tablet", "widget": "toolstatus", "cli": "tablet debloat",
+     "summary": "Freezes preinstalled apps you do not use and speeds the tablet up. Pick what to freeze and how. Without root the PC does it over USB.",
+     "fields": [
+       {"key": "groups", "label": "Apps to freeze", "type": "multi", "values": ["google", "thirdparty", "vendor", "cloud", "decor", "phone", "stock", "printing", "apps", "background", "launcher"],
+        "default": ["google", "thirdparty", "vendor", "cloud", "decor", "phone", "stock", "printing"],
+        "labels": {
+          "google": "Google apps and services (Play Store, Maps, YouTube, Gmail, Chrome...)",
+          "thirdparty": "Operator and preinstalled third-party apps (Turkcell, Facebook, Dropbox, Deezer...)",
+          "vendor": "Manufacturer services and factory tools (Samsung, Vestel, Softwinner, Marvell)",
+          "cloud": "Cloud backup, sync, sharing and system updates over the air",
+          "decor": "Live wallpapers, daydreams and home-screen widgets",
+          "phone": "Phone, SMS and SIM services (not needed on a Wi-Fi tablet)",
+          "stock": "Stock apps: browser, mail, calendar, gallery, music, memo, office",
+          "printing": "Printing and Bluetooth",
+          "apps": "Last everyday apps: clock, calculator, gallery, contacts, recorder, camera",
+          "background": "More background services: music effects, backup, VPN and proxy helpers, face unlock...",
+          "launcher": "The tablet's own launcher (only while the panel is the home screen)"}},
+       {"key": "animations", "label": "Animations", "type": "select", "values": ["off", "fast", "normal"], "default": "fast"},
+       {"key": "screen_timeout", "label": "Screen turns off after", "type": "select", "values": ["1 min", "5 min", "10 min", "30 min"], "default": "10 min"},
+       {"key": "stay_awake", "label": "Stay awake while charging", "type": "bool", "default": true},
+       {"key": "wifi_on", "label": "Keep Wi-Fi on while the screen is off", "type": "bool", "default": true},
+       {"key": "fixed_brightness", "label": "Fixed brightness (no auto-brightness)", "type": "bool", "default": true},
+       {"key": "no_scan", "label": "Turn off location and background Wi-Fi scanning", "type": "bool", "default": false},
+       {"key": "auto_clean", "label": "Free memory by itself every", "type": "select", "values": ["off", "15 min", "30 min", "1 hour"], "default": "off"},
+       {"key": "keep", "label": "Packages never to freeze, one per line", "type": "textarea", "default": ""}],
+     "actions": [
+       {"id": "apply", "label": "Freeze and speed up", "confirm": "Freeze the chosen apps and apply the speed settings? Restore all undoes it."},
+       {"id": "speed", "label": "Speed settings only"},
+       {"id": "clean", "label": "Free memory now"},
+       {"id": "home_on", "label": "Panel as home screen", "confirm": "Make the panel the home screen? Android then asks which one to use: pick My Tablet Server and Always."},
+       {"id": "home_off", "label": "Android's home screen"},
+       {"id": "restore", "label": "Restore all", "confirm": "Re-enable every app the debloater froze?"}]},
+
+    {"id": "battery", "title": "Battery guard", "icon": "🔋", "side": "tablet", "root": true, "widget": "toolstatus", "cli": "tablet battery-guard",
+     "summary": "Keeps the battery between two levels so an always-on tablet lasts.",
+     "fields": [
+       {"key": "enabled", "label": "Guard the battery", "type": "bool", "default": false},
+       {"key": "low", "label": "Start charging at (%)", "type": "int", "min": 10, "max": 90, "default": 45},
+       {"key": "high", "label": "Stop charging at (%)", "type": "int", "min": 20, "max": 100, "default": 80}],
+     "actions": [{"id": "resume", "label": "Charge now"}, {"id": "pause", "label": "Pause charging"}]},
+
+    {"id": "system", "title": "Tablet system", "icon": "📱", "side": "tablet", "widget": "tabletstats", "cli": "tablet status",
+     "summary": "Battery, temperature, memory, storage and network.",
+     "fields": [
+       {"key": "brightness", "label": "Brightness (10-255)", "type": "int", "min": 10, "max": 255, "default": 150},
+       {"key": "volume", "label": "Volume (%)", "type": "int", "min": 0, "max": 100, "default": 60},
+       {"key": "adb_wifi", "label": "adb over Wi-Fi", "type": "bool", "default": false, "root": true}],
+     "actions": [
+       {"id": "screen_off", "label": "Screen off"},
+       {"id": "logs", "label": "Show log"},
+       {"id": "reboot", "label": "Reboot", "confirm": "Reboot the tablet?", "root": true}]},
+
+    {"id": "pcagent", "title": "PC agent", "icon": "💻", "side": "pc", "widget": "pcsystem", "cli": "tablet pc-agent",
+     "summary": "What the PC shares with the tablet and what the tablet may do on it.",
+     "fields": [
+       {"key": "share_processes", "label": "Share the process list", "type": "bool", "default": true},
+       {"key": "share_media", "label": "Share the media player", "type": "bool", "default": true},
+       {"key": "allow_power", "label": "Allow shut down and restart", "type": "bool", "default": false},
+       {"key": "allow_kill", "label": "Allow ending processes", "type": "bool", "default": false},
+       {"key": "ping_host", "label": "Ping target", "type": "text", "default": "1.1.1.1"}],
+     "actions": [{"id": "firewall", "label": "Open the firewall port"}, {"id": "rotate", "label": "New pairing token", "confirm": "Every tablet has to pair again. Continue?"}]},
+
+    {"id": "shortcuts", "title": "Shortcuts", "icon": "🔲", "side": "pc", "widget": "shortcuts", "cli": "tablet shortcuts",
+     "summary": "Buttons that run things on the PC. Edit them in the PC app.",
+     "fields": [], "actions": []},
+
+    {"id": "rules", "title": "Rules & webhooks", "icon": "⚡", "side": "pc", "widget": "toolstatus", "cli": "tablet rules",
+     "summary": "When something happens on the PC, show a page or a notification.",
+     "fields": [{"key": "enabled", "label": "Run the rules", "type": "bool", "default": true}],
+     "actions": []},
+
+    {"id": "weather", "title": "Weather", "icon": "⛅", "side": "tablet", "widget": "weather", "cli": "tablet tool weather",
+     "summary": "Forecast from Open-Meteo, no account needed.",
+     "fields": [
+       {"key": "city", "label": "City", "type": "text", "default": ""},
+       {"key": "units", "label": "Units", "type": "select", "values": ["metric", "imperial"], "default": "metric"},
+       {"key": "interval", "label": "Update every (minutes)", "type": "int", "min": 5, "max": 180, "default": 15}],
+     "actions": [{"id": "refresh", "label": "Update now"}]},
+
+    {"id": "homeassistant", "title": "Home Assistant", "icon": "🏠", "side": "tablet", "widget": "homeassistant", "cli": "tablet tool homeassistant",
+     "summary": "Shows and switches Home Assistant entities.",
+     "fields": [
+       {"key": "url", "label": "Address", "type": "text", "default": "http://homeassistant.local:8123"},
+       {"key": "token", "label": "Long-lived access token", "type": "secret"}],
+     "actions": [{"id": "test", "label": "Test"}]},
+
+    {"id": "pairing", "title": "Pairing & devices", "icon": "🔗", "side": "tablet", "widget": "toolstatus", "cli": "tablet pair",
+     "summary": "The PC this tablet talks to.",
+     "fields": [
+       {"key": "pc_url", "label": "PC address (found by itself when empty)", "type": "text", "default": ""}],
+     "actions": [{"id": "scan", "label": "Find the PC"},
+       {"id": "pair", "label": "Pair with the code", "args": [{"key": "code", "label": "The 6-digit code the PC shows (tablet pair)", "type": "text"}]}, {"id": "wake", "label": "Wake the PC"}, {"id": "forget", "label": "Forget the PC", "confirm": "Forget the paired PC?"}]},
+
+    {"id": "updates", "title": "Updates", "icon": "🆕", "side": "pc", "widget": "toolstatus", "cli": "tablet update",
+     "summary": "The installed version and the latest release.",
+     "fields": [{"key": "auto_check", "label": "Check for updates once a day", "type": "bool", "default": true}],
+     "actions": [{"id": "check", "label": "Check now"}]}
+  ]
+}

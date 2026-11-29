@@ -1,0 +1,51 @@
+diff --git a/src/extension/fake_id0/fake_id0.c b/src/extension/fake_id0/fake_id0.c
+index 00da447..aa54dea 100644
+--- a/src/extension/fake_id0/fake_id0.c
++++ b/src/extension/fake_id0/fake_id0.c
+@@ -31,6 +31,7 @@
+ #include <string.h>      /* memcpy(3), */
+ #include <stdlib.h>      /* strtol(3), */
+ #include <linux/auxvec.h>/* AT_,  */
++#include <sys/socket.h>  /* SOL_SOCKET, SO_PEERCRED, struct ucred, */
+ 
+ #include "extension/extension.h"
+ #include "syscall/syscall.h"
+@@ -68,6 +69,7 @@ static FilteredSysnum filtered_sysnums[] = {
+ 	{ PR_chown,		FILTER_SYSEXIT },
+ 	{ PR_chown32,		FILTER_SYSEXIT },
+ 	{ PR_chroot,		FILTER_SYSEXIT },
++	{ PR_getsockopt,	FILTER_SYSEXIT },
+ 	{ PR_execve,		FILTER_SYSEXIT },
+ 	{ PR_fchmod,		FILTER_SYSEXIT },
+ 	{ PR_fchmodat,		FILTER_SYSEXIT },
+@@ -545,6 +547,30 @@ static int handle_sysexit_end(Tracee *tracee, Config *config)
+ 	case PR_setfsgid32:
+ 		SETFSXID(g);
+ 
++	case PR_getsockopt: {
++		struct ucred cred;
++		word_t address;
++
++		/* A peer's credentials are the real ids: show the
++		 * emulated ones instead, as getuid(2) does, so that
++		 * servers like tmux recognise their own clients.  */
++		result = peek_reg(tracee, CURRENT, SYSARG_RESULT);
++		if ((int) result != 0
++		    || peek_reg(tracee, ORIGINAL, SYSARG_2) != SOL_SOCKET
++		    || peek_reg(tracee, ORIGINAL, SYSARG_3) != SO_PEERCRED)
++			return 0;
++
++		address = peek_reg(tracee, ORIGINAL, SYSARG_4);
++		if (read_data(tracee, &cred, address, sizeof(cred)) < 0)
++			return 0;
++		if (cred.uid == getuid())
++			cred.uid = config->euid;
++		if (cred.gid == getgid())
++			cred.gid = config->egid;
++		(void) write_data(tracee, address, &cred, sizeof(cred));
++		return 0;
++	}
++
+ 	case PR_getuid:
+ 	case PR_getuid32:
+ 		poke_reg(tracee, SYSARG_RESULT, config->ruid);

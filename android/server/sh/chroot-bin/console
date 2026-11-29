@@ -1,0 +1,3 @@
+#!/bin/sh
+# Attach to the live tmux console shown on the tablet screen (creates it when missing).
+exec tmux attach -t console 2>/dev/null || exec tmux new-session -s console

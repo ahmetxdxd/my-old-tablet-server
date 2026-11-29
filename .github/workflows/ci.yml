@@ -1,0 +1,102 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Python compiles
+        run: python -m py_compile $(git ls-files '*.py')
+
+      - name: PC app tests (includes the end-to-end test against the real tablet server)
+        run: python -m unittest discover -s pc-core/tests
+
+      - name: Tablet server tests
+        run: python -m unittest discover -s android/server/tests
+
+      - name: Android helper tests (plain Java, no SDK needed)
+        run: bash android/app/test/run-tests.sh
+
+      - name: Shell syntax
+        run: |
+          fail=0
+          for f in android/server/sh/*.sh android/server/sh/chroot-bin/* linux/tablet linux/install.sh setup.sh start.sh; do sh -n "$f" || fail=1; done
+          for f in android/app/build.sh android/app/test/run-tests.sh linux/package.sh; do bash -n "$f" || fail=1; done
+          exit $fail
+
+      - name: ShellCheck (errors only)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+          shellcheck --severity=error android/server/sh/*.sh android/server/sh/chroot-bin/* android/app/build.sh \
+            android/app/test/run-tests.sh linux/tablet linux/install.sh linux/package.sh setup.sh start.sh
+
+      - name: Linux launcher starts
+        run: linux/tablet --help
+
+      - name: No symlinks (they break on Windows checkouts)
+        run: |
+          if [ -n "$(git ls-files -s | awk '$1==120000')" ]; then
+            echo "Symlinks are not allowed:"; git ls-files -s | awk '$1==120000 {print $4}'; exit 1
+          fi
+
+      - name: Windows scripts use CRLF
+        run: |
+          for f in start.cmd windows/*.cmd windows/*.ps1; do
+            [ "$(grep -c $'\r$' "$f")" -eq "$(wc -l < "$f")" ] || { echo "$f must use CRLF"; exit 1; }
+          done
+
+  python39:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.9"
+      - name: The PC app runs on the oldest supported Python
+        run: |
+          python -m py_compile $(git ls-files 'pc-core/*.py')
+          python pc-core/tablet.py --help
+          python -m unittest discover -s pc-core/tests
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: The launcher starts
+        shell: cmd
+        run: windows\tablet.cmd --help
+
+      - name: PC app tests
+        run: python -m unittest discover -s pc-core/tests
+
+      - name: PowerShell scripts parse
+        shell: pwsh
+        run: |
+          $bad = 0
+          foreach ($f in @("setup.ps1") + (Get-ChildItem windows -Filter *.ps1).FullName) {
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path $f), [ref]$null, [ref]$errors) | Out-Null
+            if ($errors) { $errors | ForEach-Object { Write-Host "${f}: $_" }; $bad = 1 }
+          }
+          exit $bad

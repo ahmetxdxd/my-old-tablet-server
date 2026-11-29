@@ -1,0 +1,25 @@
+diff --git a/src/extension/fake_id0/fake_id0.c b/src/extension/fake_id0/fake_id0.c
+index b21b241..00da447 100644
+--- a/src/extension/fake_id0/fake_id0.c
++++ b/src/extension/fake_id0/fake_id0.c
+@@ -700,10 +700,17 @@ static int handle_sysexit_end(Tracee *tracee, Config *config)
+ 		if (!realpath(path, abspath))
+ 			return 0;
+ 
+-		/* Only "new rootfs == current rootfs" is supported yet.  */
++		/* Only "new rootfs == current rootfs" is supported yet.
++		 * Any other directory is a no-op that reports success:
++		 * sshd's privilege separation chroots into an empty
++		 * directory, and the guest rootfs is the boundary
++		 * here anyway.  */
+ 		status = compare_paths(get_root(tracee), abspath);
+-		if (status != PATHS_ARE_EQUAL)
+-			return 0;
++		if (status != PATHS_ARE_EQUAL) {
++			struct stat dir;
++			if (stat(abspath, &dir) < 0 || !S_ISDIR(dir.st_mode))
++				return 0;
++		}
+ 
+ 		/* Force success.  */
+ 		poke_reg(tracee, SYSARG_RESULT, 0);

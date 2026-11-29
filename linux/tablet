@@ -1,0 +1,4 @@
+#!/bin/sh
+# My Tablet Server for Linux. Run it from anywhere: ./linux/tablet install
+HERE="$(dirname "$(readlink -f "$0")")"
+exec python3 "$HERE/../pc-core/tablet.py" "$@"

@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="tablet-token" content="__TABLET_TOKEN__">
+<title>My Tablet Server</title>
+<style>
+:root{--bg:#f4f6f9;--panel:#fff;--text:#1b2230;--muted:#667085;--line:#d8dee8;--accent:#1d6fe0;--accent-text:#fff;--danger:#c62828;--ok:#1b7f3b;--warn:#b26a00}
+@media (prefers-color-scheme:dark){:root{--bg:#10151d;--panel:#18202b;--text:#e6ebf2;--muted:#93a0b4;--line:#2a3544;--accent:#4c8dff;--accent-text:#0b1220;--danger:#ff6b6b;--ok:#4cc779;--warn:#f0a93b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0 8px 0 0}
+header label{color:var(--muted);font-size:13px}
+nav{display:flex;flex-wrap:wrap;gap:4px;padding:8px 16px 0}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 12px;font:inherit;color:var(--muted);cursor:pointer}
+nav button[aria-selected=true]{color:var(--text);border-bottom-color:var(--accent);font-weight:600}
+main{padding:16px;max-width:1100px;margin:0 auto 90px}
+section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+.card h2{margin:0 0 4px;font-size:15px}
+.hint{color:var(--muted);font-size:13px;margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+button.act,button.plain{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:7px 12px;border-radius:7px;cursor:pointer}
+button.act:hover,button.plain:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+button.danger{color:var(--danger);border-color:var(--danger)}
+button:disabled{opacity:.55;cursor:wait}
+input[type=text],input[type=number],select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:7px 9px;min-width:0}
+input[type=text]{flex:1 1 180px}
+input[type=range]{flex:1 1 140px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600;font-size:12px;text-transform:uppercase}
+.tag{display:inline-block;padding:1px 7px;border-radius:9px;font-size:12px;border:1px solid var(--line);color:var(--muted)}
+.tag.ok{color:var(--ok);border-color:var(--ok)}.tag.warn{color:var(--warn);border-color:var(--warn)}.tag.fail{color:var(--danger);border-color:var(--danger)}
+pre{white-space:pre-wrap;word-break:break-word;margin:8px 0 0;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;max-height:260px;overflow:auto}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:8px 16px;display:flex;gap:12px;align-items:center;z-index:6}
+#bar .dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
+#bar.running .dot{background:var(--warn);animation:p 1s infinite}#bar.done .dot{background:var(--ok)}#bar.error .dot{background:var(--danger)}
+@keyframes p{50%{opacity:.3}}
+#msg{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);max-width:420px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.unavailable{opacity:.55}
+@media (max-width:600px){header{gap:8px}main{padding:12px}}
+/* pages editor, tools, shortcuts, rules, pairing, setup */
+.split{display:grid;grid-template-columns:210px 1fr 300px;gap:14px;align-items:start}
+@media (max-width:1000px){.split{grid-template-columns:1fr}}
+.plist button{display:block;width:100%;text-align:left;margin:0 0 4px}
+.plist button.cur{border-color:var(--accent);font-weight:600}
+#pg-grid{position:relative;width:100%;padding-top:62.5%;background:var(--bg);border:1px solid var(--line);border-radius:8px;
+  background-image:linear-gradient(to right,var(--line) 1px,transparent 1px),linear-gradient(to bottom,var(--line) 1px,transparent 1px);background-size:8.3333% 16.6667%}
+.wbox{position:absolute;box-sizing:border-box;padding:3px;touch-action:none;user-select:none}
+.wbox>div{height:100%;border:1px solid var(--line);border-radius:7px;background:var(--panel);padding:6px 8px;overflow:hidden;cursor:grab;font-size:13px;position:relative}
+.wbox.sel>div{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.wbox.bad>div{border-color:var(--danger);box-shadow:0 0 0 2px var(--danger)}
+.wbox .ic{font-size:20px;line-height:1}.wbox .wt{font-weight:600}.wbox .wd{color:var(--muted);font-size:11px}
+.wbox .rs{position:absolute;right:0;bottom:0;width:16px;height:16px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 50%,var(--accent) 50%);border-bottom-right-radius:7px}
+.palette{max-height:340px;overflow:auto;margin-top:6px}
+.palette button{display:block;width:100%;text-align:left;margin:0 0 4px;font-size:13px}
+.form label.f{display:block;margin:8px 0 2px;color:var(--muted);font-size:13px}
+.form input[type=text],.form input[type=password],.form input[type=number],.form select,.form textarea{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:7px;padding:6px 8px}
+.form textarea{min-height:70px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips label{font-size:13px}
+.tcard{cursor:pointer}.tcard:hover{border-color:var(--accent)}
+.tcard .top{display:flex;gap:8px;align-items:center}.tcard .ic{font-size:22px}
+.metrics{font-size:13px;color:var(--muted);margin-top:6px}
+.code{font:700 44px/1.1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.08em}
+.qrbox svg{max-width:220px;height:auto;background:#fff;border-radius:6px}
+.steps li{margin:6px 0}.steps li.done{color:var(--muted);text-decoration:line-through}
+.mono{font:13px ui-monospace,Menlo,Consolas,monospace;word-break:break-all}
+.scard .top{display:flex;gap:10px;align-items:center}.scard .ic{font-size:28px}
+</style>
+</head>
+<body>
+<header>
+  <h1>My Tablet Server</h1>
+  <label for="device">Tablet</label>
+  <select id="device" aria-label="Active tablet"></select>
+  <button class="plain" id="refresh" type="button">Refresh</button>
+  <span id="capnote" class="hint" style="margin:0"></span>
+</header>
+<nav id="tabs" role="tablist"></nav>
+<main>
+
+<section id="overview"><div class="grid">
+  <div class="card" style="grid-column:1/-1" id="setupcard" hidden><h2>Get started</h2><p class="hint">Five steps; each one ticks itself off.</p><ol class="steps" id="setupsteps"></ol>
+    <div class="row"><button class="plain" id="setup-hide" type="button">Hide</button></div></div>
+  <div class="card" style="grid-column:1/-1"><h2>Tablets</h2>
+    <p class="hint">Everything the PC can see. Pick the one the buttons act on in the selector above.</p>
+    <div id="devtable"></div>
+    <div class="row"><input type="text" id="wifiip" placeholder="Wi-Fi address, e.g. 192.168.1.50" aria-label="Wi-Fi address">
+      <button class="plain" data-post="/api/connect_wifi" data-collect="ip=wifiip" data-label="Add Wi-Fi tablet" type="button">Add Wi-Fi tablet</button>
+      <button class="plain" data-post="/api/scan_network" data-label="Scan the network" type="button">Scan the network</button></div></div>
+  <div class="card" style="grid-column:1/-1"><h2>Status</h2><p class="hint">Battery, memory, temperature and mode of the selected tablet.</p>
+    <button class="act" data-action="status_text" data-show="status-out" type="button">Show status</button><pre id="status-out"></pre></div>
+</div></section>
+
+<section id="tablet"><div class="grid">
+  <div class="card"><h2>Screen &amp; sound</h2><p class="hint">Brightness 0-255, volume 0-100.</p>
+    <div class="row"><button class="act" data-action="screen_on" type="button">Screen on</button><button class="act" data-action="screen_off" type="button">Screen off</button></div>
+    <div class="row"><input type="range" id="bright" min="0" max="255" value="180" aria-label="Brightness"><button class="act" data-action="brightness" data-collect="level=bright" type="button">Set brightness</button></div>
+    <div class="row"><input type="range" id="vol" min="0" max="100" value="80" aria-label="Volume"><button class="act" data-action="volume" data-collect="level=vol" type="button">Set volume</button></div></div>
+  <div class="card"><h2>Screensaver</h2><p class="hint">Video loop with clock and battery overlay.</p>
+    <div class="row" id="savers"></div>
+    <div class="row"><button class="act danger" data-action="screensaver_stop" type="button">Stop</button>
+      <button class="act" data-action="screensaver_option" data-args='{"name":"clock","value":"on"}' type="button">Clock on</button>
+      <button class="act" data-action="screensaver_option" data-args='{"name":"clock","value":"off"}' type="button">Clock off</button>
+      <button class="act" data-action="screensaver_option" data-args='{"name":"battery","value":"on"}' type="button">Battery on</button>
+      <button class="act" data-action="screensaver_option" data-args='{"name":"battery","value":"off"}' type="button">Battery off</button></div></div>
+  <div class="card"><h2>Radio &amp; alarm</h2><p class="hint">Internet radio and the wake-up chime.</p>
+    <div class="row" id="radios"></div>
+    <div class="row"><input type="text" id="radiourl" placeholder="or a stream address (https://...)" aria-label="Stream address"><button class="act" data-action="radio" data-collect="url=radiourl" type="button">Play stream</button></div>
+    <div class="row"><button class="act" data-action="alarm_play" type="button">Alarm</button><button class="act danger" data-action="alarm_stop" type="button">Stop alarm</button><button class="act" data-action="alarm_list" data-show="alarm-out" type="button">List alarms</button></div><pre id="alarm-out"></pre></div>
+  <div class="card"><h2>Apps</h2><p class="hint">Open an app on the tablet.</p>
+    <div class="row"><button class="act" data-action="app" data-args='{"app":"vlc"}' type="button">VLC</button><button class="act" data-action="app" data-args='{"app":"browser"}' type="button">Browser</button><button class="act" data-action="app" data-args='{"app":"anime"}' type="button">Anime</button><button class="act" data-action="app" data-args='{"app":"terminal"}' type="button">Terminal</button><button class="act" data-action="open_panel" type="button">Tablet Panel</button></div></div>
+  <div class="card"><h2>Mode</h2><p class="hint">Server: Linux only, screen off. Hybrid: Android and Linux. Android: plain tablet.</p>
+    <div class="row"><button class="act" data-action="mode" data-args='{"mode":"linux"}' data-confirm="Switch to headless Linux server mode (screen off)?" type="button">Server</button>
+      <button class="act" data-action="mode" data-args='{"mode":"hybrid"}' type="button">Hybrid</button>
+      <button class="act" data-action="mode" data-args='{"mode":"android"}' data-confirm="Switch to plain Android? Linux services stop." type="button">Android</button></div></div>
+  <div class="card"><h2>Power &amp; cleanup</h2><p class="hint">Debloat freezes 60+ preinstalled apps; Uninstall in Settings restores them.</p>
+    <div class="row"><button class="act danger" data-action="debloat" data-confirm="Freeze the preinstalled bloatware apps on this tablet?" type="button">Debloat</button>
+      <button class="act danger" data-action="reboot" data-confirm="Reboot the tablet?" type="button">Reboot</button></div></div>
+</div></section>
+
+<section id="media"><div class="grid">
+  <div class="card"><h2>YouTube audio</h2><p class="hint">A song name or a YouTube link.</p>
+    <div class="row"><input type="text" id="yt" placeholder="Lofi hip hop beats" aria-label="Song or link"><button class="act primary" data-action="yt" data-collect="query=yt" type="button">Play</button><button class="act danger" data-action="yt_stop" type="button">Stop</button></div></div>
+  <div class="card"><h2>Watch video</h2><p class="hint">A video link or a search; plays full screen on the tablet.</p>
+    <div class="row"><input type="text" id="watch" placeholder="https://... or a search" aria-label="Video link or search"><button class="act primary" data-action="watch" data-collect="query=watch" type="button">Watch</button><button class="act danger" data-action="watch_stop" type="button">Stop</button></div></div>
+  <div class="card"><h2>Play sound</h2><p class="hint">Path of an audio file on the tablet.</p>
+    <div class="row"><input type="text" id="sound" placeholder="/sdcard/Music/song.mp3" aria-label="Sound file on the tablet"><button class="act primary" data-action="play_sound" data-collect="path=sound" type="button">Play</button><button class="act danger" data-action="sound_stop" type="button">Stop</button></div></div>
+  <div class="card"><h2>Anime</h2><p class="hint">Opens the anime app or site you set in Tools &gt; YouTube &amp; anime.</p>
+    <div class="row"><button class="act" data-action="anime" data-args='{"what":"app"}' type="button">App</button><button class="act" data-action="anime" data-args='{"what":"web"}' type="button">Web</button><button class="act danger" data-action="anime" data-args='{"what":"stop"}' type="button">Stop</button></div>
+    <div class="row"><input type="text" id="animearg" placeholder="episode link or search" aria-label="Anime link or search"><button class="act primary" data-action="anime" data-args='{"what":"play"}' data-collect="arg=animearg" type="button">Play</button></div></div>
+  <div class="card"><h2>Games</h2><p class="hint">Installs the game from the store if needed, then starts it.</p>
+    <div class="row"><select id="game" aria-label="Game"></select><button class="act primary" data-action="retro_game" data-collect="game=game" type="button">Install &amp; start</button></div></div>
+</div></section>
+
+<section id="display"><div class="grid">
+  <div class="card" id="secondcard"><h2>Second screen</h2><p class="hint">The tablet becomes an extra monitor (KDE Plasma on Linux). USB is fastest.</p>
+    <div class="row"><select id="sconn" aria-label="Connection"><option value="auto">Auto</option><option value="usb">USB</option><option value="wifi">Wi-Fi</option></select>
+      <select id="spos" aria-label="Position"><option value="right">Right of PC screen</option><option value="left">Left</option><option value="top">Above</option><option value="bottom">Below</option></select></div>
+    <div class="row"><button class="act primary" data-action="second_screen_start" data-collect="mode=sconn,position=spos" type="button">Start</button><button class="act danger" data-action="second_screen_stop" type="button">Stop</button></div></div>
+  <div class="card" id="speakercard"><h2>PC speakers</h2><p class="hint">Streams the PC's sound to the tablet speakers. Several tablets: first is left, the others right.</p>
+    <div class="row"><label><input type="checkbox" id="snap"> Use Snapcast instead</label></div>
+    <div class="row"><button class="act primary" data-action="speakers_start" data-collect="snapcast=snap" type="button">Start</button><button class="act danger" data-action="speakers_stop" type="button">Stop</button><button class="act" data-action="speakers_status" data-show="spk-out" type="button">Status</button><button class="act" data-action="speakers_cava" type="button">Open CAVA</button></div><pre id="spk-out"></pre></div>
+</div></section>
+
+<section id="camera"><div class="grid">
+  <div class="card"><h2>Security camera</h2><p class="hint">Records the back camera in segments and deletes the oldest when the quota is full.</p>
+    <div class="row"><label>Quota (GB) <input type="number" id="cgb" min="1" max="1000" value="5" style="width:80px"></label><label>Segment (min) <input type="number" id="cmin" min="1" max="240" value="10" style="width:80px"></label></div>
+    <div class="row"><button class="act primary" data-action="cctv" data-args='{"op":"start"}' data-collect="max_gb=cgb,seg_min=cmin" type="button">Start</button><button class="act danger" data-action="cctv" data-args='{"op":"stop"}' type="button">Stop</button>
+      <button class="act" data-action="cctv" data-args='{"op":"status"}' data-show="cctv-out" type="button">Status</button><button class="act" data-action="cctv" data-args='{"op":"list"}' data-show="cctv-out" type="button">Recordings</button>
+      <button class="act" data-action="cctv" data-args='{"op":"logs"}' data-show="cctv-out" type="button">Log</button>
+      <button class="act danger" data-action="cctv" data-args='{"op":"clean"}' data-confirm="Delete all CCTV recordings on the tablet?" type="button">Delete recordings</button></div><pre id="cctv-out"></pre></div>
+</div></section>
+
+<section id="store"><div class="card"><h2>Store</h2><p class="hint">Nothing is installed until you pick it. Apps are downloaded when you install them, from F-Droid or their makers' own release page, checked by SHA-256, and the download is deleted once the tablet has it. From here they go over USB; over Wi-Fi, the tablet's own Store fetches them from this PC.</p>
+  <div class="row"><input type="text" id="storeq" placeholder="Filter the list, or search all of F-Droid"><button class="act" type="button" id="storesearch">Search F-Droid</button></div>
+  <div class="chips" id="storecats" style="margin:8px 0 12px"></div>
+  <div id="storeresults"></div>
+  <div id="storelist">Loading...</div></div></section>
+
+<section id="health"><div class="grid">
+  <div class="card" style="grid-column:1/-1"><h2>Doctor</h2><p class="hint">Checks adb, the tablet, the app, the server, pairing and Linux.</p>
+    <div class="row"><button class="act primary" id="rundoctor" type="button">Run checks</button><button class="act" data-action="doctor_fix" type="button">Repair</button></div><div id="doctorout"></div></div>
+  <div class="card"><h2>Battery guard</h2><p class="hint">Keeps the tablet battery between 45 and 80% (needs root; applied by the PC service).</p>
+    <div class="row"><button class="act" data-action="battery_guard" data-args='{"op":"status"}' data-show="bg-out" type="button">Status</button><button class="act" data-action="battery_guard" data-args='{"op":"on"}' data-show="bg-out" type="button">Turn on</button><button class="act" data-action="battery_guard" data-args='{"op":"off"}' data-show="bg-out" type="button">Turn off</button></div><pre id="bg-out"></pre></div>
+  <div class="card"><h2>PC service</h2><p class="hint">One background service: PC agent, USB connection keeper, Wi-Fi sync, battery guard.</p>
+    <div class="row"><button class="act" data-action="service_status" data-show="svc-out" type="button">Status</button><button class="act" data-action="service_install" data-show="svc-out" type="button">Install / restart</button></div><pre id="svc-out"></pre></div>
+</div></section>
+
+
+<section id="pages"><div class="split">
+  <div class="card"><h2>Pages</h2><p class="hint">Swipe order on the tablet.</p>
+    <div class="plist" id="pg-list"></div>
+    <div class="row"><select id="pg-tpl" aria-label="Template"></select><button class="plain" id="pg-addtpl" type="button">Add page</button></div>
+    <div class="row"><button class="plain" id="pg-up" type="button">Move up</button><button class="plain" id="pg-down" type="button">Move down</button></div>
+    <div class="form"><label class="f" for="pg-title">Title</label><input type="text" id="pg-title" maxlength="40">
+      <label class="f" for="pg-icon">Icon</label><input type="text" id="pg-icon" maxlength="8">
+      <div class="row"><label><input type="checkbox" id="pg-hidden"> Hidden</label><button class="act danger" id="pg-del" type="button">Delete page</button></div></div>
+  </div>
+  <div>
+    <div class="card"><div class="row" style="margin-top:0">
+      <button class="act" id="pg-load" type="button">Load from tablet</button>
+      <button class="act primary" id="pg-save" type="button">Save to tablet</button>
+      <label><input type="checkbox" id="pg-live"> Live preview on the tablet</label>
+      <button class="plain" id="pg-preview" type="button">Preview 60 s</button>
+      <button class="plain" id="pg-stop" type="button">End preview</button>
+      <span id="pg-dirty" class="tag warn" hidden>not saved</span></div>
+      <div class="row"><button class="plain" id="pg-settings" type="button">Panel settings</button><button class="plain" id="pg-export" type="button">Export</button>
+        <label class="plain" style="cursor:pointer">Import <input type="file" id="pg-import" accept="application/json,.json" hidden></label>
+        <button class="plain danger" id="pg-reset" type="button">Default pages</button></div>
+      <p class="hint" style="margin-top:10px">Drag a widget to move it, drag its corner to resize. The grid is the tablet screen in landscape (12 x 6); in portrait the panel shows the same widgets in 6 columns.</p>
+      <div id="pg-grid"></div></div>
+  </div>
+  <div class="card" id="pg-side"><h2 id="pg-ins-title">Add a widget</h2><div id="pg-ins"></div></div>
+</div></section>
+
+<section id="tools"><div class="card" style="margin-bottom:14px"><h2>Tools</h2>
+  <p class="hint">Every feature has a status here, the same settings as on the tablet, and a terminal command (tablet tool &lt;id&gt;). Click a tool to change it.</p>
+  <div class="row" style="margin-top:0"><button class="act" id="tl-refresh" type="button">Refresh</button><span id="tl-note" class="hint" style="margin:0"></span></div></div>
+  <div class="grid" id="tl-grid"></div></section>
+
+<section id="shortcuts"><div class="grid">
+  <div class="card" style="grid-column:1/-1"><h2>Shortcuts</h2><p class="hint">Buttons on the tablet (Shortcuts widget) that start a program, open an address or press keys on this PC. The tablet only ever asks for a shortcut by number.</p>
+    <div id="sc-table"></div></div>
+  <div class="card form"><h2 id="sc-form-title">New shortcut</h2>
+    <label class="f" for="sc-name">Name</label><input type="text" id="sc-name" maxlength="40" placeholder="Terminal">
+    <label class="f" for="sc-kind">Kind</label><select id="sc-kind"><option value="command">Run a program</option><option value="url">Open an address</option><option value="keys">Press keys</option><option value="macro">Macro (several steps)</option></select>
+    <label class="f" for="sc-target" id="sc-target-label">Command</label><textarea id="sc-target" rows="1" placeholder="konsole"></textarea>
+    <label class="f" for="sc-icon">Icon (emoji)</label><input type="text" id="sc-icon" maxlength="4" placeholder="&#x1F4BB;">
+    <label class="f" for="sc-group">Group</label><input type="text" id="sc-group" maxlength="24" placeholder="Apps">
+    <label class="f" for="sc-color">Tile colour</label><input type="color" id="sc-color" value="#2dd4bf"> <label><input type="checkbox" id="sc-color-on"> use it</label>
+    <label class="f"><input type="checkbox" id="sc-confirm"> Ask on the tablet before running</label>
+    <div class="row"><button class="act primary" id="sc-save" type="button">Add</button><button class="plain" id="sc-new" type="button">Clear</button></div></div>
+</div></section>
+
+<section id="rules"><div class="grid">
+  <div class="card" style="grid-column:1/-1"><h2>Rules &amp; webhooks</h2><p class="hint">When something happens on this PC, the tablet shows it. Rules are checked every 10 seconds while the PC service runs.</p>
+    <div class="row" style="margin-top:0"><label><input type="checkbox" id="ru-on"> Rules on</label><button class="plain" id="ru-refresh" type="button">Refresh</button></div>
+    <div id="ru-table"></div><pre id="ru-log" class="hint"></pre></div>
+  <div class="card form"><h2 id="ru-form-title">New rule</h2>
+    <label class="f" for="ru-name">Name</label><input type="text" id="ru-name" maxlength="40" placeholder="Hot CPU">
+    <label class="f" for="ru-cond">When</label><select id="ru-cond"></select>
+    <label class="f" for="ru-val" id="ru-val-label">Limit</label><input type="text" id="ru-val" placeholder="85">
+    <label class="f" for="ru-for">For at least (seconds)</label><input type="number" id="ru-for" min="0" max="3600" value="0">
+    <label class="f" for="ru-act">Then on the tablet</label><select id="ru-act"><option value="notify">Show a notification</option><option value="value">Set a value widget</option><option value="show_page">Show a page</option></select>
+    <div id="ru-act-fields"></div>
+    <div class="row"><button class="act primary" id="ru-save" type="button">Add</button><button class="plain" id="ru-new" type="button">Clear</button></div></div>
+  <div class="card form"><h2>New webhook</h2><p class="hint">An address other programs on your network can call (CI, scripts, Home Assistant). The body may carry title, message, value or page.</p>
+    <label class="f" for="hk-name">Name</label><input type="text" id="hk-name" maxlength="40" placeholder="Build finished">
+    <label class="f" for="hk-act">Then on the tablet</label><select id="hk-act"><option value="notify">Show a notification</option><option value="value">Set a value widget</option><option value="show_page">Show a page</option></select>
+    <label class="f" for="hk-key">Value name or page (for value / page)</label><input type="text" id="hk-key" maxlength="40" placeholder="ci.status">
+    <div class="row"><button class="act primary" id="hk-save" type="button">Add webhook</button></div></div>
+</div></section>
+
+<section id="settings"><div class="grid">
+  <div class="card" style="grid-column:1/-1" id="paircard"><h2>Pair with a code</h2><p class="hint">The easy way, over Wi-Fi: this PC shows six digits, you type them on the tablet (Settings, Pairing &amp; devices, Pair with the code). Needs the PC service.</p>
+    <div class="row"><button class="act primary" id="pc-start" type="button">Show a pairing code</button><button class="plain" id="pc-stop" type="button" hidden>Cancel</button></div>
+    <div id="pc-out" class="row" style="align-items:flex-start;gap:24px"></div></div>
+  <div class="card"><h2>Update</h2><p class="hint">Refreshes the app and its files on the tablet. Nothing is wiped.</p>
+    <button class="act primary" data-action="update" type="button">Update tablet</button></div>
+  <div class="card"><h2>Install</h2><p class="hint">Sets up a new tablet (app, runtime, pairing). An existing Linux system is never wiped from here.</p>
+    <button class="act" data-action="install" data-confirm="Install My Tablet Server on the selected tablet?" type="button">Install on tablet</button></div>
+  <div class="card"><h2>Pairing &amp; terminal</h2><p class="hint">Re-send this PC's address and token; open the tablet's Linux console.</p>
+    <div class="row"><button class="act" data-action="pair" type="button">Pair again</button><button class="act" data-action="open_terminal" type="button">Open terminal</button><button class="act" data-action="shortcut_install" type="button">Create app-menu launcher</button></div></div>
+  <div class="card"><h2>Uninstall</h2><p class="hint">Removes the app, the Linux system, the PC service and shortcuts; re-enables frozen apps.</p>
+    <button class="act danger" data-action="uninstall" data-confirm="Uninstall everything from the selected tablet and this PC? The Linux system and its data on the tablet are deleted." type="button">Uninstall</button></div>
+</div></section>
+</main>
+
+<div id="bar"><span class="dot"></span><span id="msg">Ready.</span><button class="plain" id="logbtn" type="button">Log</button></div>
+<dialog id="logdlg"><h2 style="margin-top:0">Recent results</h2><pre id="logtext">Nothing yet.</pre><form method="dialog"><button class="plain">Close</button></form></dialog>
+<dialog id="confirmdlg"><p id="confirmtext"></p><form method="dialog" class="row"><button value="no" class="plain">Cancel</button><button value="yes" class="act danger">Continue</button></form></dialog>
+
+<script src="/app.js"></script>
+<script>
+"use strict";
+const TOKEN = document.querySelector('meta[name="tablet-token"]').content;
+const TABS = [["overview","Overview"],["pages","Pages"],["tools","Tools"],["tablet","Tablet"],["media","Media"],["display","Screen & sound"],["shortcuts","Shortcuts"],["rules","Rules"],["camera","Camera"],["store","Store"],["health","Health"],["settings","Settings"]];
+const SAVERS = [["art","Aurora"],["aquarium","Aquarium"],["fireplace","Fireplace"],["matrix","Matrix"],["dvd","Bouncing badge"]];
+const RADIOS = [["lofi","Lofi"],["jazz","Jazz"],["classic","Classic"],["chill","Chill"],["rock","Rock"],["stop","Stop radio"]];
+const GAMES = [["2048","2048"],["blockinger","Blockinger"],["frozenbubble","Frozen Bubble"],["luanti","Luanti"],["pixeldungeon","Shattered Pixel Dungeon"],["solitaire","Solitaire collection"]];
+const log = [];
+const $ = (id) => document.getElementById(id);
+
+async function api(path, body) {
+  const opts = {headers: {"X-Tablet-Token": TOKEN}};
+  if (body !== undefined) { opts.method = "POST"; opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(body); }
+  const res = await fetch(path, opts);
+  const data = await res.json().catch(() => ({message: "Unreadable answer (" + res.status + ")"}));
+  if (!res.ok && !data.message) data.message = data.error || ("Error " + res.status);
+  return data;
+}
+function status(kind, text) {
+  $("bar").className = kind; $("msg").textContent = text; $("msg").title = text;
+  if (kind !== "running") { log.unshift(new Date().toLocaleTimeString() + "  " + text); log.length = Math.min(log.length, 30); $("logtext").textContent = log.join("\n\n"); }
+}
+function confirmThen(text) {
+  return new Promise((resolve) => { $("confirmtext").textContent = text; const d = $("confirmdlg"); d.onclose = () => resolve(d.returnValue === "yes"); d.showModal(); });
+}
+function el(tag, attrs, text) { const e = document.createElement(tag); Object.assign(e, attrs || {}); if (text) e.textContent = text; return e; }
+
+function collect(spec) {
+  const out = {};
+  (spec || "").split(",").filter(Boolean).forEach((pair) => {
+    const [key, id] = pair.split("="); const input = $(id);
+    out[key] = input.type === "checkbox" ? input.checked : (input.type === "range" || input.type === "number" ? Number(input.value) : input.value.trim());
+  });
+  return out;
+}
+async function pollJob(id, label) {
+  for (;;) {
+    const job = await api("/api/job?id=" + id);
+    const last = (job.lines || []).slice(-1)[0] || "working";
+    if (job.state === "running") { status("running", label + ": " + last); await new Promise((r) => setTimeout(r, 1500)); continue; }
+    return {success: job.state === "done", message: job.output || (job.state === "done" ? "Done." : "Failed.")};
+  }
+}
+async function run(btn) {
+  const label = btn.dataset.label || btn.textContent.trim();
+  if (btn.dataset.confirm && !(await confirmThen(btn.dataset.confirm))) return;
+  const old = btn.textContent; btn.disabled = true; btn.textContent = old + " ...";
+  status("running", label + " ...");
+  try {
+    let res;
+    if (btn.dataset.post) res = await api(btn.dataset.post, Object.assign({device_id: $("device").value}, collect(btn.dataset.collect)));
+    else {
+      const body = Object.assign({action: btn.dataset.action, device_id: $("device").value}, JSON.parse(btn.dataset.args || "{}"), collect(btn.dataset.collect));
+      res = await api("/api/action", body);
+      if (res.job) res = await pollJob(res.job, label);
+    }
+    const text = res.message || res.output || (res.success ? "Done." : "Failed.");
+    status(res.success === false ? "error" : "done", label + ": " + text.split("\n")[0]);
+    if (btn.dataset.show) $(btn.dataset.show).textContent = text;
+    if (btn.dataset.post || ["update","install","uninstall","store_install","doctor_fix"].includes(btn.dataset.action)) loadDevices(true);
+  } catch (e) { status("error", label + ": " + e.message); }
+  finally { btn.disabled = false; btn.textContent = old; }
+}
+document.addEventListener("click", (ev) => { const b = ev.target.closest("button[data-action],button[data-post]"); if (b) run(b); });
+
+function showTab(name) {
+  TABS.forEach(([id]) => { $(id).classList.toggle("on", id === name); document.querySelector('[data-tab="' + id + '"]').setAttribute("aria-selected", id === name); });
+  try { localStorage.setItem("tab", name); } catch (e) {}
+  if (name === "store") loadStore(); if (name === "health") runDoctor(false);
+  if (window.ON_TAB && window.ON_TAB[name]) window.ON_TAB[name]();
+}
+async function loadDevices(fresh) {
+  const data = await api("/api/devices" + (fresh ? "?fresh=1" : ""));
+  const list = data.devices || []; const sel = $("device"); const keep = sel.value;
+  sel.textContent = "";
+  list.forEach((d) => { const o = el("option", {value: d.id}, d.id + (d.ours ? "  " + d.model : "  (not set up)")); if (d.active) o.selected = true; sel.appendChild(o); });
+  if (keep && list.some((d) => d.id === keep)) sel.value = keep;
+  if (!list.length) sel.appendChild(el("option", {value: ""}, "No tablet found"));
+  const t = el("table"); const head = t.createTHead().insertRow();
+  ["", "Device", "Type", "Model", "Battery", "Temp", "Root", "IP", "State"].forEach((h) => head.appendChild(el("th", {}, h)));
+  list.forEach((d) => { const r = t.insertRow();
+    const pick = el("button", {className: "plain", type: "button"}, d.active ? "Active" : "Use"); pick.disabled = d.active;
+    pick.onclick = async () => { await api("/api/set_active", {device_id: d.id}); loadDevices(true); };
+    r.insertCell().appendChild(pick);
+    [d.id, d.type, d.model + (d.ours ? "" : " (not set up)"), d.battery != null ? d.battery + "%" : "?", d.temp != null ? Math.round(d.temp) + " C" : "?", d.root ? "yes" : "no", d.ip || "-", d.state].forEach((v) => r.insertCell().textContent = v); });
+  $("devtable").textContent = ""; $("devtable").appendChild(list.length ? t : el("p", {className: "hint"}, "No tablets detected. Connect one with USB (USB debugging on), or add a Wi-Fi address below."));
+}
+const STORE_CATS = ["All", "Installed", "Media", "Internet", "Tools", "Games", "AI", "System"];
+const STORE_SOURCE = {fdroid: "F-Droid", web: "Official", project: "Project"};
+let storeData = null, storeCat = "All";
+function storeCard(i, usb) {
+  const card = el("div", {className: "card scard"});
+  const top = el("div", {className: "top"});
+  top.appendChild(el("span", {className: "ic"}, i.icon || "📦"));
+  const name = el("div", {style: "flex:1;min-width:0"});
+  name.appendChild(el("strong", {}, i.name));
+  name.appendChild(el("div", {className: "hint", style: "margin:0"}, [i.version, i.size ? (i.size / 1048576).toFixed(1) + " MB" : ""].filter(Boolean).join(" · ")));
+  top.appendChild(name);
+  const src = STORE_SOURCE[i.source] || "";
+  if (src) top.appendChild(el("span", {className: "tag " + (i.source === "fdroid" || i.source === "web" ? "ok" : "")}, src));
+  card.appendChild(top);
+  if (i.description) card.appendChild(el("p", {className: "hint", style: "margin:6px 0 0"}, i.description));
+  if (i.notes) card.appendChild(el("p", {className: "hint", style: "margin:6px 0 0;color:var(--warn)"}, i.notes));
+  const row = el("div", {className: "row"});
+  if (i.installed) row.appendChild(el("span", {className: "tag ok"}, "installed"));
+  if (!(i.kind === "runtime" && i.id === "python")) {
+    const b = el("button", {className: "act" + (i.installed ? "" : " primary"), type: "button"}, i.installed ? "Reinstall" : "Install");
+    b.dataset.action = "store_install"; b.dataset.args = JSON.stringify({id: i.id}); b.dataset.label = "Install " + i.name;
+    if (!usb && i.kind === "apk") { b.disabled = true; b.title = "Connect the tablet over USB, or install it from the tablet's own Store"; }
+    row.appendChild(b);
+  }
+  card.appendChild(row);
+  return card;
+}
+function renderStore() {
+  if (!storeData) return;
+  const q = $("storeq").value.trim().toLowerCase(); const box = $("storelist"); box.textContent = "";
+  if (!storeData.device) box.appendChild(el("p", {className: "hint"}, "No USB tablet connected: apps can be installed from the tablet's own Store (it fetches them from this PC over Wi-Fi)."));
+  const cats = $("storecats"); cats.textContent = "";
+  STORE_CATS.forEach((c) => { const b = el("button", {className: "plain" + (c === storeCat ? " primary" : ""), type: "button"}, c); b.onclick = () => { storeCat = c; renderStore(); }; cats.appendChild(b); });
+  const grid = el("div", {className: "grid"});
+  (storeData.items || []).filter((i) => (storeCat === "All" || (storeCat === "Installed" ? i.installed : i.category === storeCat)) &&
+    (!q || (i.name + " " + i.description + " " + (i.package || "")).toLowerCase().includes(q))).forEach((i) => grid.appendChild(storeCard(i, !!storeData.device)));
+  box.appendChild(grid.childNodes.length ? grid : el("p", {className: "hint"}, "Nothing in the list matches. Try Search F-Droid."));
+}
+async function loadStore() {
+  storeData = await api("/api/store");
+  renderStore();
+}
+async function searchStore() {
+  const q = $("storeq").value.trim(); const out = $("storeresults"); out.textContent = "";
+  if (q.length < 2) { out.appendChild(el("p", {className: "hint"}, "Type at least two letters.")); return; }
+  out.appendChild(el("p", {className: "hint"}, "Searching F-Droid (the first search downloads its index, about 27 MB)..."));
+  try {
+    const data = await api("/api/store/search?q=" + encodeURIComponent(q) + "&device_id=" + encodeURIComponent($("device").value));
+    if (data.success === false || !data.items) throw new Error(data.message || "The search failed.");
+    out.textContent = "";
+    out.appendChild(el("h2", {style: "margin:12px 0 6px"}, "F-Droid: versions of \u201c" + q + "\u201d that run on this tablet"));
+    const grid = el("div", {className: "grid"});
+    (data.items || []).forEach((i) => grid.appendChild(storeCard(Object.assign({verified: true, source: "fdroid"}, i), !!(storeData && storeData.device))));
+    out.appendChild(grid.childNodes.length ? grid : el("p", {className: "hint"}, "No F-Droid app for this tablet matches."));
+  } catch (e) { out.textContent = ""; out.appendChild(el("p", {className: "hint", style: "color:var(--danger)"}, e.message)); }
+}
+async function runDoctor(fresh) {
+  const out = $("doctorout"); const data = await api("/api/doctor" + (fresh ? "?fresh=1" : "")); out.textContent = "";
+  const t = el("table"); (data.checks || []).forEach((c) => { const r = t.insertRow(); const s = r.insertCell(); s.appendChild(el("span", {className: "tag " + c.status}, c.status.toUpperCase()));
+    const d = r.insertCell(); d.appendChild(el("strong", {}, c.title)); if (c.detail) d.appendChild(el("div", {className: "hint"}, c.detail)); if (c.fix && c.status !== "ok") d.appendChild(el("div", {className: "hint"}, "Fix: " + c.fix)); });
+  out.appendChild(el("p", {className: "hint"}, data.passed + " passed, " + data.warned + " warnings, " + data.failed + " failed")); out.appendChild(t);
+}
+(function init() {
+  const nav = $("tabs");
+  TABS.forEach(([id, name]) => { const b = el("button", {type: "button", role: "tab"}, name); b.dataset.tab = id; b.onclick = () => showTab(id); nav.appendChild(b); });
+  const mk = (id, items, action, key) => items.forEach(([v, n]) => { const b = el("button", {className: "act", type: "button"}, n); b.dataset.action = action; b.dataset.args = JSON.stringify({[key]: v}); if (v === "stop") b.className += " danger"; $(id).appendChild(b); });
+  mk("savers", SAVERS, "screensaver", "kind"); mk("radios", RADIOS, "radio", "genre");
+  GAMES.forEach(([v, n]) => $("game").appendChild(el("option", {value: v}, n)));
+  $("refresh").onclick = () => { loadDevices(true); status("done", "Refreshed."); };
+  $("storeq").oninput = renderStore;
+  $("storeq").onkeydown = (ev) => { if (ev.key === "Enter") searchStore(); };
+  $("storesearch").onclick = searchStore;
+  $("logbtn").onclick = () => $("logdlg").showModal();
+  $("rundoctor").onclick = () => runDoctor(true);
+  let tab = "overview"; try { tab = localStorage.getItem("tab") || tab; } catch (e) {}
+  showTab(TABS.some(([id]) => id === tab) ? tab : "overview");
+  loadDevices(false);
+  api("/api/info").then((i) => { const notes = [];
+    if (!i.second_screen) { $("secondcard").classList.add("unavailable"); notes.push("Second screen needs Linux + KDE Plasma"); }
+    if (!i.speakers) { $("speakercard").classList.add("unavailable"); notes.push("PC speakers need parec or pw-record (Linux)"); }
+    $("capnote").textContent = notes.join(" | "); });
+})();
+</script>
+</body>
+</html>

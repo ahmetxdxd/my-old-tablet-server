@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="panel-session" content="__PANEL_SESSION__">
+<title>My Old Tablet Server</title>
+<style>
+/* Base layout. Colours come from the generated <style id="theme"> below; sizes are in em of the
+   base font, which core.js derives from the grid cell height. Chrome 30: prefixed flexbox, no grid. */
+*{box-sizing:border-box;-webkit-box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%;font-family:"Roboto","Droid Sans","Helvetica Neue",Arial,sans-serif;line-height:1.25;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%}
+body{overflow-x:hidden;overflow-y:auto}
+button,input,select,textarea{font:inherit}
+button:focus{outline:0}
+input,textarea{-webkit-user-select:text;user-select:text}
+#app{position:relative;min-height:100%}
+#page{position:relative;width:100%;overflow:hidden}
+.dots{position:fixed;left:0;right:0;bottom:0;height:22px;z-index:5;display:-webkit-flex;display:flex;-webkit-justify-content:center;justify-content:center}
+/* long thin bars; the padding is part of the tap area, only the content box is painted */
+.dots i{-webkit-box-sizing:content-box;box-sizing:content-box;-webkit-flex:0 1 64px;flex:0 1 64px;min-width:0;height:6px;padding:8px 5px;border-radius:11px;-webkit-background-clip:content-box!important;background-clip:content-box!important;opacity:.8}
+.dots i.on{-webkit-flex-basis:96px;flex-basis:96px}
+#badge{position:fixed;top:6px;right:8px;z-index:30;display:none;padding:.25em .8em;border-radius:1em;background:#f59e0b;color:#111;font-size:.8em;font-weight:bold}
+
+/* Flex helpers */
+.fx{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+.fc{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column}
+.f1{-webkit-box-flex:1;-webkit-flex:1;flex:1;min-width:0;min-height:0}
+.wrap{-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.jc{-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
+.jb{-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+
+/* Widgets */
+.wg{position:absolute;border-radius:14px;overflow:hidden}
+.wg .wg{left:0;top:0;right:0;bottom:0;width:100%;height:100%;border:0;border-radius:0;background:transparent}
+.wg>.body{position:absolute;left:0;top:0;right:0;bottom:0;padding:.7em .8em;overflow:hidden}
+.wg>.body.np{padding:0}
+.lite .wg{border-radius:6px}
+.lite *{-webkit-transition:none!important;transition:none!important;-webkit-animation:none!important;animation:none!important;text-shadow:none!important}
+.head{font-size:.78em;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.35em}
+.head .ic{margin-right:.35em}
+.center{position:absolute;left:0;right:0;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);text-align:center;padding:0 .6em}
+.big{font-size:2.4em;font-weight:300;line-height:1.05;white-space:nowrap}
+.huge{font-weight:200;line-height:1;white-space:nowrap;letter-spacing:-.02em}
+.mid{font-size:1.3em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.small{font-size:.82em}
+.tiny{font-size:.7em}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bold{font-weight:bold}
+.right{text-align:right}
+.ok{color:#22c55e}.warn{color:#f59e0b}.bad{color:#ef4444}
+.kv{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;padding:.12em 0;font-size:.92em}
+.kv span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:.6em}
+.kv b{font-weight:normal;white-space:nowrap}
+.row-line{padding:.35em 0}
+.row-line:last-child{border-bottom:0}
+.list{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-thumb{background:rgba(128,128,128,.45);border-radius:2px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+.scroll{position:absolute;left:.8em;right:.8em;bottom:.6em;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.track{height:.42em;border-radius:.21em;overflow:hidden;margin:.25em 0}
+.track i{display:block;height:100%;border-radius:.21em}
+canvas{display:block}
+.spark{position:absolute;left:0;right:0;bottom:0;width:100%;height:40%}
+
+/* Controls */
+.btn.big-ic{font-size:1.25em}
+.btn{border:0;border-radius:.6em;padding:.5em .9em;margin:.18em;cursor:pointer;min-height:2.3em}
+.btn:active,.chip:active,.toolcard:active,.tile:active{opacity:.7}
+.btn[disabled]{opacity:.35}
+.btn.dng{background:#7f1d1d;color:#fee2e2}
+.btn.sm{padding:.3em .6em;min-height:1.9em;font-size:.85em}
+.btns{margin:.4em -.18em 0}
+.chip{display:inline-block;border:0;border-radius:1.2em;padding:.38em .85em;margin:.15em;font-size:.9em}
+.pill{display:inline-block;border-radius:1em;padding:.08em .6em;font-size:.75em;font-weight:bold;vertical-align:middle;white-space:nowrap}
+.pill.ok{background:#14532d;color:#bbf7d0}.pill.warn{background:#78350f;color:#fde68a}
+.pill.error{background:#7f1d1d;color:#fecaca}.pill.off{background:#374151;color:#d1d5db}
+.tiles{position:absolute;left:.5em;right:.5em;top:2.1em;bottom:.5em;overflow-y:auto;overflow-x:hidden}
+.tile{float:left;text-align:center;border-radius:.7em;padding:.3em .2em;overflow:hidden;cursor:pointer}
+.tile .ic{display:block;font-size:1.7em;line-height:1.25}
+.tile span{display:block;font-size:.78em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input[type=range]{width:100%;margin:.4em 0;background:transparent;border:0}
+input,select,textarea{border-radius:.5em;padding:.45em .55em;width:100%;outline:none}
+textarea{resize:none}
+.note{position:absolute;left:0;top:0;right:0;bottom:0;padding:.7em .8em;border:0;background:transparent;font-size:1em;line-height:1.35}
+
+/* Sheets and dialogs */
+#sheet,#modal,#overview,#ringing,#night,#fs{position:fixed;left:0;top:0;right:0;bottom:0;display:none}
+#sheet{z-index:40}
+/* core.js holdUntilLift: a sheet opened by a long press ignores the finger that opened it */
+.held #sheet,.held #modal,.held #overview{pointer-events:none}
+#sheet .box{position:absolute;left:4%;right:4%;top:4%;bottom:4%;max-width:900px;margin:0 auto;border-radius:16px;overflow:hidden}
+#sheet .top{height:3.2em;padding:0 .5em 0 1em}
+#sheet-title{font-size:1.15em;font-weight:bold}
+#sheet-close{width:2.6em;height:2.6em;border:0;border-radius:1.3em;font-size:1.1em;background:transparent;color:inherit}
+#sheet-body{position:absolute;left:0;right:0;top:3.2em;bottom:0;padding:0 1em 1.2em;overflow-y:auto;-webkit-overflow-scrolling:touch;-webkit-user-select:text;user-select:text}
+#sheet h3{margin:1em 0 .3em;font-size:.85em;text-transform:uppercase;letter-spacing:.06em}
+#modal{z-index:60;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
+#modal .box{width:86%;max-width:460px;border-radius:16px;padding:1.2em}
+#modal-msg{white-space:pre-wrap;margin-bottom:.8em}
+#overview{z-index:45}
+#overview .box{position:absolute;left:6%;right:6%;top:8%;bottom:8%;border-radius:16px;padding:1em;overflow-y:auto}
+.ov{display:inline-block;width:30%;min-width:8em;margin:1%;padding:.9em .5em;border-radius:12px;border:0;font-size:1em;text-align:center}
+.ov .ic{display:block;font-size:1.8em;margin-bottom:.2em}
+.ov.on{outline:2px solid currentColor}
+#toast{position:fixed;left:50%;bottom:34px;z-index:70;display:none;max-width:86%;-webkit-transform:translateX(-50%);transform:translateX(-50%);padding:.7em 1.1em;border-radius:12px;white-space:pre-wrap;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.4)}
+#toast.bad{border-color:#ef4444 !important}
+.form{margin-top:.3em}
+.frow{display:block;margin:.55em 0}
+.frow span{display:block;font-size:.85em;margin-bottom:.25em}
+.frow.fbool{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+.frow.fbool input{width:1.4em;height:1.4em;margin:0 .6em 0 0}
+.frow.fbool span{margin:0;font-size:1em}
+.multi{line-height:2}
+.toolhead{margin:.2em 0 .6em}
+.line{margin:.4em 0}
+.hint{display:block;margin-top:1.4em;opacity:.6;font-family:monospace}
+pre.log{white-space:pre-wrap;word-wrap:break-word;font-size:.8em;padding:.8em;border-radius:10px;max-height:none;-webkit-user-select:text;user-select:text}
+.toolgrid{overflow:hidden}
+.toolcard{float:left;width:32.6%;margin:.35%;height:8.2em;padding:.6em .6em;border:0;border-radius:12px;text-align:left;color:inherit;overflow:hidden;outline:0;vertical-align:top}
+.toolcard .ic{display:block;font-size:1.6em}
+.toolcard b{display:block;margin:.2em 0}
+.toolcard small{display:block;margin-top:.3em;font-size:.78em;line-height:1.25em;max-height:2.5em;overflow:hidden}
+.toolcard.na{opacity:.5}
+.toolcard{position:relative}.toolcard.hid{opacity:.35}
+.tstar{position:absolute;right:.5em;top:.4em;font-size:.9em;opacity:.7}
+.tedit{position:absolute;right:.35em;top:.35em}
+.te{display:inline-block;margin-left:.3em;padding:.25em .6em;border-radius:.9em;font-size:.85em;background:rgba(0,0,0,.35)}
+.te.on{color:#fbbf24}
+.toolgrid.editing .toolcard{outline:1px dashed rgba(127,127,127,.5)}
+.pgrow{padding:.35em .2em;border-bottom:1px solid rgba(127,127,127,.18)}
+.pgrow .ic{font-size:1.4em;width:1.6em;text-align:center}
+.pgrow .btn{margin-left:.3em}.pgrow .btn.arr{font-size:1.1em;min-width:2.3em}
+.pgrow.hid .f1{opacity:.5}
+.pgrow.tpl{width:100%;text-align:left;border:0;background:transparent;color:inherit;padding:.6em .3em}
+.pgrow.tpl small{display:block;margin-top:.15em}
+.tp-row{margin:0 -.2em}
+.tp-sw{display:inline-block;width:8.6em;margin:.25em;padding:.5em;border-radius:.8em;font-size:.9em;text-align:center;vertical-align:top}
+.tp-sw.on{box-shadow:0 0 0 3px #fbbf24}
+.tp-card{display:block;height:2.6em;margin-bottom:.35em;border:1px solid;border-radius:.5em;position:relative;text-align:left;padding:.3em .45em;font-size:1.1em}
+.tp-card i{position:absolute;right:.45em;top:.45em;width:.9em;height:.9em;border-radius:.45em}
+.tp-dot{display:inline-block;width:2.6em;height:2.6em;margin:.25em;border:2px solid rgba(127,127,127,.4);border-radius:1.3em;padding:0}
+.tp-dot.on{border:3px solid #fff;box-shadow:0 0 0 2px #000}
+.iconpick .btn{font-size:1.6em;width:2.2em;height:2.2em;margin:.2em;padding:0}
+/* Store */
+.st-top{position:absolute;left:.7em;right:.7em;top:.6em;display:-webkit-box;display:-webkit-flex;display:flex}
+.st-top input{-webkit-box-flex:1;-webkit-flex:1;flex:1;margin-right:.4em}
+.st-top .btn{margin:0;white-space:nowrap}
+.st-cats{position:absolute;left:.6em;right:.6em;top:3.1em;white-space:nowrap;overflow-x:auto;overflow-y:hidden}
+.st-cats .chip{padding:.25em .75em;font-size:.82em}
+.chip.wide{display:block;width:100%;text-align:left;border-radius:.6em}
+.chip.wide{padding:.5em .9em;margin:.2em 0}
+.chip.wide:before{content:"\25CB";display:inline-block;width:1.4em}.chip.wide.on:before{content:"\25CF"}
+.st-job{padding:.2em .4em .4em;font-size:.85em}
+.st-list{position:absolute;left:.5em;right:.5em;top:5.2em;bottom:.4em}
+.st-grid{overflow:hidden}
+.st-card{float:left;margin:.3%;height:4.6em;padding:.45em .5em;border-radius:.7em;overflow:hidden;position:relative;cursor:pointer}
+.st-grid.c1 .st-card{width:99.4%}.st-grid.c2 .st-card{width:49.4%}.st-grid.c3 .st-card{width:32.7%}
+.st-ic{position:absolute;left:.4em;top:.55em;width:1.6em;font-size:1.9em;line-height:1.2;text-align:center}
+.st-meta{position:absolute;left:3.6em;right:5.6em;top:.45em}
+.st-meta b{display:block;font-size:.95em}
+.st-act{position:absolute;right:.4em;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%)}
+.st-act .btn{margin:0}
+.st-src{display:inline-block;border-radius:.6em;padding:0 .45em;font-weight:bold;background:#334155;color:#e2e8f0}
+.st-src.fdroid,.st-src.web{background:#1e3a8a;color:#dbeafe}.st-src.tab{background:#78350f;color:#fef3c7}
+.st-sec{clear:both;padding:.7em .4em .3em}
+.st-detail{display:-webkit-box;display:-webkit-flex;display:flex;margin-bottom:.6em}
+.st-detail .st-ic{position:static;font-size:3em;width:auto;margin-right:.4em}
+.wg .toolgrid .toolcard{width:24.2%;margin:.4%;height:8.2em;font-size:.85em}
+.msg{margin:.3em 0;padding:.45em .7em;border-radius:.8em;max-width:88%;word-wrap:break-word;-webkit-user-select:text;user-select:text}
+.msg.me{margin-left:auto;background:#1e3a5f;color:#e0f2fe}
+.msg.ai{margin-right:auto}
+
+/* Alarm, night clock, full-screen clock */
+#ringing{z-index:80;background:#000;color:#fff;text-align:center}
+#ringing-time{font-size:9em;font-weight:200;margin-top:12%}
+#ringing-what{font-size:1.6em;opacity:.8}
+#ringing .btn{font-size:1.6em;padding:.6em 1.6em;margin:1.2em .6em 0}
+#ringing-stop{background:#ef4444;color:#fff}
+#ringing-snooze{background:#334155;color:#fff}
+#night{z-index:75;background:#000;color:#9a3412;text-align:center}
+#night-inner{margin-top:18%}
+#night-time{font-size:10em;font-weight:200;line-height:1}
+#night-date{font-size:1.4em;opacity:.7}
+#fs{z-index:50;background:#000;color:#fff;text-align:center;overflow:hidden}
+#fs-time{margin-top:6%;font-weight:200;line-height:1;white-space:nowrap;letter-spacing:-.02em}
+#fs-canvas{margin:3% auto 0;display:none}
+#fs.t-analog #fs-canvas{display:block}
+#fs.t-analog #fs-time{margin:0;height:0}
+#fs-date{font-size:2em;opacity:.75;margin-top:.4em}
+#fs-wx{font-size:1.5em;opacity:.6;margin-top:.4em}
+.fs-sec{font-size:.28em;opacity:.5;margin-left:.2em}
+.t-neon #fs-time,.wg .t-neon{color:#5eead4;text-shadow:0 0 .08em #2dd4bf,0 0 .25em #14b8a6,0 0 .6em #0f766e}
+.t-retro #fs-time,.wg .t-retro{font-family:"Courier New",monospace;color:#fbbf24;text-shadow:0 0 .1em #b45309;font-weight:bold}
+.flip{display:inline-block;margin:0 .05em;padding:0 .12em;border-radius:.1em;background:#1f2937;background:-webkit-linear-gradient(top,#262f3d 50%,#151b25 50%);color:#f8fafc;font-weight:500}
+.wg .t-sky{color:#fff}
+.cal{width:100%;border-collapse:collapse;text-align:center;table-layout:fixed}
+.cal td,.cal th{padding:.12em 0;font-size:.9em}
+.cal th{font-weight:normal;font-size:.72em;opacity:.6}
+.cal td.today{font-weight:bold;border-radius:.4em}
+.cal td.out{opacity:.25}
+.fc-day{text-align:center}
+.fc-day .ic{font-size:1.5em;display:block}
+</style>
+<style id="theme"></style>
+</head>
+<body>
+<div id="app">
+  <div id="page"></div>
+</div>
+<div id="dots" class="dots"></div>
+<div id="badge">Preview</div>
+<div id="toast"></div>
+
+<div id="modal"><div class="box">
+  <div id="modal-msg"></div>
+  <div class="btns right"><button id="modal-cancel" class="btn">Cancel</button><button id="modal-ok" class="btn pri">OK</button></div>
+</div></div>
+
+<div id="sheet"><div class="box">
+  <div class="top fx jb"><span id="sheet-title" class="f1 ell"></span><button id="sheet-close" aria-label="Close">✕</button></div>
+  <div id="sheet-body"></div>
+</div></div>
+
+<div id="overview"><div class="box"><div id="overview-list"></div></div></div>
+
+<div id="night"><div id="night-inner"><div id="night-time"></div><div id="night-date"></div></div></div>
+
+<div id="ringing">
+  <div id="ringing-time"></div>
+  <div id="ringing-what"></div>
+  <button id="ringing-snooze" class="btn">Snooze</button><button id="ringing-stop" class="btn">Stop</button>
+</div>
+
+<div id="fs"><canvas id="fs-canvas"></canvas><div id="fs-time"></div><div id="fs-date"></div><div id="fs-wx"></div></div>
+
+<script src="/panel/core.js"></script>
+</body>
+</html>

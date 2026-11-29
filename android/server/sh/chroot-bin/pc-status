@@ -1,0 +1,11 @@
+#!/bin/sh
+# Is the host PC awake? pc-status [HOST]
+GATEWAY=$(ip -4 route show default 2>/dev/null | awk '{print $3}' | head -n1)
+PC_IP="${1:-${PC_IP:-$GATEWAY}}"
+[ -n "$PC_IP" ] || { echo "Usage: pc-status [HOST_PC_IP]"; exit 1; }
+if ping -c 1 -W 1 "$PC_IP" >/dev/null 2>&1; then
+    echo "[ONLINE] Host PC ($PC_IP) is active and reachable."
+else
+    echo "[OFFLINE / SLEEP] Host PC ($PC_IP) is not responding. Wake it from the Tablet Panel (PC tab)."
+    exit 1
+fi

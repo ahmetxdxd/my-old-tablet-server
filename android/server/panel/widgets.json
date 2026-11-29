@@ -1,0 +1,1085 @@
+{
+ "version": 1,
+ "grid": {
+  "cols": 12,
+  "rows": 6
+ },
+ "categories": [
+  {
+   "id": "time",
+   "title": "Time"
+  },
+  {
+   "id": "weather",
+   "title": "Weather"
+  },
+  {
+   "id": "pc",
+   "title": "PC"
+  },
+  {
+   "id": "media",
+   "title": "Media"
+  },
+  {
+   "id": "tablet",
+   "title": "Tablet"
+  },
+  {
+   "id": "assistant",
+   "title": "Assistant & Hermes"
+  },
+  {
+   "id": "server",
+   "title": "Server"
+  },
+  {
+   "id": "everyday",
+   "title": "Everyday"
+  },
+  {
+   "id": "web",
+   "title": "Web & home"
+  },
+  {
+   "id": "tools",
+   "title": "Tools"
+  }
+ ],
+ "widgets": [
+  {
+   "id": "clock",
+   "title": "Clock",
+   "icon": "🕒",
+   "category": "time",
+   "w": 6,
+   "h": 3,
+   "minW": 3,
+   "minH": 2,
+   "description": "Big clock and date, with an optional status line and the current weather.",
+   "needs": [
+    "weather",
+    "tablet",
+    "pc"
+   ],
+   "options": [
+    {
+     "key": "style",
+     "label": "Style",
+     "type": "select",
+     "values": [
+      "minimal",
+      "neon",
+      "analog",
+      "flip",
+      "retro",
+      "sky"
+     ],
+     "default": "minimal"
+    },
+    {
+     "key": "seconds",
+     "label": "Show seconds",
+     "type": "bool",
+     "default": true
+    },
+    {
+     "key": "status",
+     "label": "Status line (PC, battery)",
+     "type": "bool",
+     "default": true
+    },
+    {
+     "key": "weather",
+     "label": "Show the weather",
+     "type": "bool",
+     "default": true
+    },
+    {
+     "key": "fullscreen",
+     "label": "Tap opens the full screen clock",
+     "type": "bool",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "analog",
+   "title": "Analog clock",
+   "icon": "⌚",
+   "category": "time",
+   "w": 3,
+   "h": 3,
+   "minW": 2,
+   "minH": 2,
+   "description": "A classic clock face, optionally for another time zone.",
+   "needs": [],
+   "options": [
+    {
+     "key": "label",
+     "label": "Label",
+     "type": "text",
+     "default": ""
+    },
+    {
+     "key": "offset",
+     "label": "UTC offset in minutes (empty: this tablet)",
+     "type": "text",
+     "default": ""
+    }
+   ]
+  },
+  {
+   "id": "worldclock",
+   "title": "World clocks",
+   "icon": "🌍",
+   "category": "time",
+   "w": 4,
+   "h": 3,
+   "minW": 3,
+   "minH": 2,
+   "description": "Time in several places.",
+   "needs": [],
+   "options": [
+    {
+     "key": "places",
+     "label": "Places as Name=UTC offset in hours, one per line",
+     "type": "textarea",
+     "default": "London=0\nNew York=-5\nTokyo=9"
+    }
+   ]
+  },
+  {
+   "id": "calendar",
+   "title": "Calendar month",
+   "icon": "📅",
+   "category": "time",
+   "w": 4,
+   "h": 4,
+   "minW": 3,
+   "minH": 3,
+   "description": "This month with today marked.",
+   "needs": [],
+   "options": [
+    {
+     "key": "monday",
+     "label": "Weeks start on Monday",
+     "type": "bool",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "countdown",
+   "title": "Countdown",
+   "icon": "⏳",
+   "category": "time",
+   "w": 3,
+   "h": 2,
+   "minW": 2,
+   "minH": 2,
+   "description": "Days and hours until a date.",
+   "needs": [],
+   "options": [
+    {
+     "key": "label",
+     "label": "Label",
+     "type": "text",
+     "default": "Holiday"
+    },
+    {
+     "key": "date",
+     "label": "Date (YYYY-MM-DD)",
+     "type": "text",
+     "default": "2027-01-01"
+    }
+   ]
+  },
+  {
+   "id": "pomodoro",
+   "title": "Pomodoro",
+   "icon": "🍅",
+   "category": "time",
+   "w": 3,
+   "h": 3,
+   "minW": 3,
+   "minH": 2,
+   "description": "Focus and break timer with a sound at the end.",
+   "needs": [],
+   "options": [
+    {
+     "key": "work",
+     "label": "Focus minutes",
+     "type": "int",
+     "min": 1,
+     "max": 120,
+     "default": 25
+    },
+    {
+     "key": "rest",
+     "label": "Break minutes",
+     "type": "int",
+     "min": 1,
+     "max": 60,
+     "default": 5
+    }
+   ]
+  },
+  {
+   "id": "alarm",
+   "title": "Alarm",
+   "icon": "⏰",
+   "category": "time",
+   "w": 3,
+   "h": 2,
+   "minW": 3,
+   "minH": 2,
+   "description": "Next alarm, snooze and stop. Long-press to edit the alarms.",
+   "needs": [
+    "alarms"
+   ],
+   "tool": "alarm",
+   "options": []
+  },
+  {
+   "id": "weather",
+   "title": "Weather",
+   "icon": "⛅",
+   "category": "weather",
+   "w": 6,
+   "h": 3,
+   "minW": 3,
+   "minH": 2,
+   "description": "Current weather and the next days (Open-Meteo, no key needed).",
+   "needs": [
+    "weather"
+   ],
+   "tool": "weather",
+   "options": [
+    {
+     "key": "days",
+     "label": "Forecast days",
+     "type": "int",
+     "min": 0,
+     "max": 5,
+     "default": 5
+    }
+   ]
+  },
+  {
+   "id": "sunmoon",
+   "title": "Sun & moon",
+   "icon": "🌅",
+   "category": "weather",
+   "w": 3,
+   "h": 2,
+   "minW": 3,
+   "minH": 2,
+   "description": "Sunrise, sunset and the moon phase.",
+   "needs": [
+    "weather"
+   ],
+   "options": []
+  },
+  {
+   "id": "airquality",
+   "title": "Air quality",
+   "icon": "🍃",
+   "category": "weather",
+   "w": 3,
+   "h": 2,
+   "minW": 2,
+   "minH": 2,
+   "description": "European air quality index, PM2.5 and PM10.",
+   "needs": [
+    "air"
+   ],
+   "options": []
+  },
+  {
+   "id": "gauge",
+   "title": "Gauge",
+   "icon": "📊",
+   "category": "pc",
+   "w": 3,
+   "h": 2,
+   "minW": 2,
+   "minH": 2,
+   "description": "One PC metric as a ring or as a card with a history line.",
+   "needs": [
+    "pc"
+   ],
+   "options": [
+    {
+     "key": "metric",
+     "label": "Metric",
+     "type": "select",
+     "values": [
+      "cpu",
+      "gpu",
+      "ram",
+      "disk",
+      "net",
+      "cputemp",
+      "gputemp",
+      "battery"
+     ],
+     "default": "cpu"
+    },
+    {
+     "key": "style",
+     "label": "Style",
+     "type": "select",
+     "values": [
+      "card",
+      "ring"
+     ],
+     "default": "card"
+    }
+   ]
+  },
+  {
+   "id": "pcsystem",
+   "title": "PC system",
+   "icon": "💻",
+   "category": "pc",
+   "w": 6,
+   "h": 3,
+   "minW": 4,
+   "minH": 2,
+   "description": "Host name, uptime, memory, disks and temperatures.",
+   "needs": [
+    "pc"
+   ],
+   "tool": "pcagent",
+   "options": []
+  },
+  {
+   "id": "network",
+   "title": "Network",
+   "icon": "📶",
+   "category": "pc",
+   "w": 6,
+   "h": 3,
+   "minW": 3,
+   "minH": 2,
+   "description": "Download and upload speed with a chart, and the ping.",
+   "needs": [
+    "pc"
+   ],
+   "options": []
+  },
+  {
+   "id": "processes",
+   "title": "Processes",
+   "icon": "📈",
+   "category": "pc",
+   "w": 4,
+   "h": 4,
+   "minW": 3,
+   "minH": 3,
+   "description": "The busiest PC processes; tap one to end it (asks first).",
+   "needs": [
+    "pc"
+   ],
+   "options": [
+    {
+     "key": "count",
+     "label": "Rows",
+     "type": "int",
+     "min": 3,
+     "max": 15,
+     "default": 8
+    }
+   ]
+  },
+  {
+   "id": "nowplaying",
+   "title": "Now playing",
+   "icon": "🎵",
+   "category": "pc",
+   "w": 6,
+   "h": 3,
+   "minW": 4,
+   "minH": 2,
+   "description": "Track, controls and volume of the PC's media player.",
+   "needs": [
+    "pc"
+   ],
+   "options": []
+  },
+  {
+   "id": "pcpower",
+   "title": "PC power",
+   "icon": "🔌",
+   "category": "pc",
+   "w": 3,
+   "h": 2,
+   "minW": 2,
+   "minH": 2,
+   "description": "Lock, screen off, sleep, and Wake-on-LAN when the PC is off.",
+   "needs": [
+    "pc"
+   ],
+   "options": []
+  },
+  {
+   "id": "shortcuts",
+   "title": "Shortcut grid",
+   "icon": "🔲",
+   "category": "pc",
+   "w": 6,
+   "h": 3,
+   "minW": 2,
+   "minH": 2,
+   "description": "Buttons that open apps and links or press keys on the PC.",
+   "needs": [
+    "shortcuts"
+   ],
+   "tool": "shortcuts",
+   "options": [
+    {
+     "key": "columns",
+     "label": "Columns",
+     "type": "int",
+     "min": 1,
+     "max": 8,
+     "default": 4
+    },
+    {
+     "key": "filter",
+     "label": "Only shortcuts in this group (empty: all)",
+     "type": "text",
+     "default": ""
+    }
+   ]
+  },
+  {
+   "id": "radio",
+   "title": "Radio",
+   "icon": "📻",
+   "category": "media",
+   "w": 4,
+   "h": 3,
+   "minW": 3,
+   "minH": 2,
+   "description": "Internet radio on the tablet speaker.",
+   "needs": [
+    "state",
+    "radio"
+   ],
+   "tool": "radio",
+   "options": []
+  },
+  {
+   "id": "player",
+   "title": "Video & music",
+   "icon": "▶",
+   "category": "media",
+   "w": 4,
+   "h": 3,
+   "minW": 3,
+   "minH": 2,
+   "description": "YouTube audio, videos and the anime player.",
+   "needs": [
+    "state"
+   ],
+   "tool": "player",
+   "options": []
+  },
+  {
+   "id": "screensaver",
+   "title": "Screensaver",
+   "icon": "🌌",
+   "category": "media",
+   "w": 4,
+   "h": 2,
+   "minW": 3,
+   "minH": 2,
+   "description": "Start a screensaver video with the clock on top.",
+   "needs": [
+    "state"
+   ],
+   "tool": "screensaver",
+   "options": []
+  },
+  {
+   "id": "sounds",
+   "title": "Sounds",
+   "icon": "🔔",
+   "category": "media",
+   "w": 4,
+   "h": 2,
+   "minW": 3,
+   "minH": 2,
+   "description": "Play an alarm sound or any audio file on the tablet.",
+   "needs": [
+    "alarms"
+   ],
+   "options": []
+  },
+  {
+   "id": "cctv",
+   "title": "CCTV camera",
+   "icon": "📷",
+   "category": "server",
+   "w": 4,
+   "h": 3,
+   "minW": 3,
+   "minH": 2,
+   "description": "Recording state, storage used and a start/stop switch.",
+   "needs": [
+    "state"
+   ],
+   "tool": "cctv",
+   "options": []
+  },
+  {
+   "id": "tabletstats",
+   "title": "This tablet",
+   "icon": "📱",
+   "category": "tablet",
+   "w": 4,
+   "h": 3,
+   "minW": 3,
+   "minH": 2,
+   "description": "Battery, temperature, memory, storage and Wi-Fi.",
+   "needs": [
+    "tablet"
+   ],
+   "tool": "system",
+   "options": []
+  },
+  {
+   "id": "tabletcontrols",
+   "title": "Brightness & volume",
+   "icon": "🔆",
+   "category": "tablet",
+   "w": 4,
+   "h": 3,
+   "minW": 3,
+   "minH": 2,
+   "description": "Sliders for the screen and the speaker, and a screen-off button.",
+   "needs": [
+    "tablet"
+   ],
+   "options": []
+  },
+  {
+   "id": "launcher",
+   "title": "App launcher",
+   "icon": "🚀",
+   "category": "tablet",
+   "w": 4,
+   "h": 2,
+   "minW": 2,
+   "minH": 1,
+   "description": "Open apps on the tablet.",
+   "needs": [],
+   "options": [
+    {
+     "key": "apps",
+     "label": "Apps",
+     "type": "multi",
+     "values": [
+      "vlc",
+      "browser",
+      "anime",
+      "terminal"
+     ],
+     "default": [
+      "vlc",
+      "browser",
+      "anime",
+      "terminal"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "apps",
+   "title": "All apps",
+   "icon": "📱",
+   "category": "tablet",
+   "w": 6,
+   "h": 4,
+   "minW": 3,
+   "minH": 2,
+   "description": "Every app on the tablet, for using the panel as the home screen.",
+   "needs": [],
+   "options": []
+  },
+  {
+   "id": "store",
+   "title": "Package store",
+   "icon": "🏪",
+   "category": "tablet",
+   "w": 12,
+   "h": 6,
+   "minW": 6,
+   "minH": 4,
+   "description": "Install apps and components, checked against the catalog.",
+   "needs": [
+    "store"
+   ],
+   "tool": "store",
+   "options": []
+  },
+  {
+   "id": "jarvis",
+   "title": "Jarvis",
+   "icon": "🎤",
+   "category": "assistant",
+   "w": 4,
+   "h": 3,
+   "minW": 3,
+   "minH": 2,
+   "description": "Talk button and the latest answers.",
+   "needs": [
+    "jarvis"
+   ],
+   "tool": "jarvis",
+   "options": []
+  },
+  {
+   "id": "chat",
+   "title": "Chat",
+   "icon": "💬",
+   "category": "assistant",
+   "w": 8,
+   "h": 6,
+   "minW": 4,
+   "minH": 3,
+   "description": "A full chat with Jarvis (Hermes when it is set up) and its history.",
+   "needs": [
+    "jarvis"
+   ],
+   "tool": "jarvis",
+   "options": [
+    {
+     "key": "voice",
+     "label": "Read replies aloud by default",
+     "type": "bool",
+     "default": false
+    }
+   ]
+  },
+  {
+   "id": "hermes",
+   "title": "Hermes Agent",
+   "icon": "👾",
+   "category": "assistant",
+   "w": 4,
+   "h": 3,
+   "minW": 3,
+   "minH": 2,
+   "description": "Whether Hermes runs, its model and the last task.",
+   "needs": [
+    "hermes"
+   ],
+   "tool": "hermes",
+   "options": []
+  },
+  {
+   "id": "inbox",
+   "title": "Hermes inbox",
+   "icon": "✉",
+   "category": "assistant",
+   "w": 6,
+   "h": 4,
+   "minW": 4,
+   "minH": 2,
+   "description": "Unread mail and the latest subjects; ask Hermes to summarize or draft a reply.",
+   "needs": [
+    "mail"
+   ],
+   "tool": "mail",
+   "options": [
+    {
+     "key": "count",
+     "label": "Messages",
+     "type": "int",
+     "min": 1,
+     "max": 10,
+     "default": 5
+    }
+   ]
+  },
+  {
+   "id": "tasks",
+   "title": "Hermes tasks",
+   "icon": "📆",
+   "category": "assistant",
+   "w": 6,
+   "h": 4,
+   "minW": 4,
+   "minH": 2,
+   "description": "Scheduled Hermes jobs: next run, last result, run now.",
+   "needs": [
+    "hermes"
+   ],
+   "tool": "tasks",
+   "options": []
+  },
+  {
+   "id": "serverstatus",
+   "title": "Server status",
+   "icon": "🐧",
+   "category": "server",
+   "w": 6,
+   "h": 4,
+   "minW": 4,
+   "minH": 3,
+   "description": "Linux services, disk and uptime, with start and stop.",
+   "needs": [
+    "server"
+   ],
+   "tool": "linux",
+   "options": []
+  },
+  {
+   "id": "mode",
+   "title": "Server mode",
+   "icon": "🔀",
+   "category": "server",
+   "w": 4,
+   "h": 2,
+   "minW": 3,
+   "minH": 2,
+   "description": "Switch between server, hybrid and Android mode (root).",
+   "needs": [
+    "state"
+   ],
+   "tool": "modes",
+   "options": []
+  },
+  {
+   "id": "notifications",
+   "title": "Notifications",
+   "icon": "📨",
+   "category": "server",
+   "w": 4,
+   "h": 4,
+   "minW": 3,
+   "minH": 2,
+   "description": "Messages from the PC, Hermes, rules and webhooks.",
+   "needs": [
+    "notify"
+   ],
+   "options": []
+  },
+  {
+   "id": "note",
+   "title": "Note",
+   "icon": "📝",
+   "category": "everyday",
+   "w": 4,
+   "h": 3,
+   "minW": 2,
+   "minH": 2,
+   "description": "A note you can edit on the tablet.",
+   "needs": [],
+   "options": [
+    {
+     "key": "text",
+     "label": "Starting text",
+     "type": "textarea",
+     "default": ""
+    }
+   ]
+  },
+  {
+   "id": "checklist",
+   "title": "Checklist",
+   "icon": "✅",
+   "category": "everyday",
+   "w": 4,
+   "h": 4,
+   "minW": 3,
+   "minH": 2,
+   "description": "Tick items off; can reset every day.",
+   "needs": [],
+   "options": [
+    {
+     "key": "items",
+     "label": "Items, one per line",
+     "type": "textarea",
+     "default": "Water the plants\nCheck the mail"
+    },
+    {
+     "key": "daily",
+     "label": "Untick everything every morning",
+     "type": "bool",
+     "default": true
+    }
+   ]
+  },
+  {
+   "id": "counter",
+   "title": "Counter",
+   "icon": "🔢",
+   "category": "everyday",
+   "w": 2,
+   "h": 2,
+   "minW": 2,
+   "minH": 2,
+   "description": "Tap to count up, long-press to reset.",
+   "needs": [],
+   "options": [
+    {
+     "key": "label",
+     "label": "Label",
+     "type": "text",
+     "default": "Cups of tea"
+    }
+   ]
+  },
+  {
+   "id": "quote",
+   "title": "Quote",
+   "icon": "💡",
+   "category": "everyday",
+   "w": 6,
+   "h": 2,
+   "minW": 3,
+   "minH": 1,
+   "description": "A different line every day from your list.",
+   "needs": [],
+   "options": [
+    {
+     "key": "lines",
+     "label": "Quotes, one per line",
+     "type": "textarea",
+     "default": "Simplicity is prerequisite for reliability.\nMake it work, make it right, make it fast.\nThe best way out is always through."
+    }
+   ]
+  },
+  {
+   "id": "title",
+   "title": "Title",
+   "icon": "🔤",
+   "category": "everyday",
+   "w": 12,
+   "h": 1,
+   "minW": 2,
+   "minH": 1,
+   "description": "A heading or a label for a page section.",
+   "needs": [],
+   "options": [
+    {
+     "key": "text",
+     "label": "Text",
+     "type": "text",
+     "default": "Hello"
+    },
+    {
+     "key": "align",
+     "label": "Alignment",
+     "type": "select",
+     "values": [
+      "left",
+      "center",
+      "right"
+     ],
+     "default": "left"
+    }
+   ]
+  },
+  {
+   "id": "stack",
+   "title": "Smart stack",
+   "icon": "📚",
+   "category": "everyday",
+   "w": 4,
+   "h": 3,
+   "minW": 2,
+   "minH": 2,
+   "description": "Several widgets that take turns in one slot. Swipe up or down to change.",
+   "needs": [],
+   "options": [
+    {
+     "key": "types",
+     "label": "Widgets",
+     "type": "multi",
+     "values": [
+      "clock",
+      "analog",
+      "weather",
+      "sunmoon",
+      "airquality",
+      "calendar",
+      "countdown",
+      "gauge",
+      "tabletstats",
+      "quote",
+      "notifications",
+      "jarvis",
+      "hermes",
+      "inbox",
+      "rss",
+      "rates"
+     ],
+     "default": [
+      "clock",
+      "weather",
+      "calendar"
+     ]
+    },
+    {
+     "key": "seconds",
+     "label": "Seconds per widget",
+     "type": "int",
+     "min": 5,
+     "max": 600,
+     "default": 20
+    }
+   ]
+  },
+  {
+   "id": "rss",
+   "title": "News feed",
+   "icon": "📰",
+   "category": "web",
+   "w": 6,
+   "h": 4,
+   "minW": 3,
+   "minH": 2,
+   "description": "Headlines from RSS or Atom feeds.",
+   "needs": [],
+   "options": [
+    {
+     "key": "feeds",
+     "label": "Feed addresses, one per line",
+     "type": "textarea",
+     "default": "https://feeds.bbci.co.uk/news/world/rss.xml"
+    },
+    {
+     "key": "count",
+     "label": "Headlines",
+     "type": "int",
+     "min": 1,
+     "max": 20,
+     "default": 8
+    }
+   ]
+  },
+  {
+   "id": "rates",
+   "title": "Exchange rates",
+   "icon": "💱",
+   "category": "web",
+   "w": 4,
+   "h": 3,
+   "minW": 2,
+   "minH": 2,
+   "description": "Currency and crypto prices (no account needed).",
+   "needs": [],
+   "options": [
+    {
+     "key": "base",
+     "label": "Show prices in",
+     "type": "text",
+     "default": "EUR"
+    },
+    {
+     "key": "currencies",
+     "label": "Currencies",
+     "type": "text",
+     "default": "USD GBP TRY"
+    },
+    {
+     "key": "crypto",
+     "label": "Crypto (CoinGecko ids)",
+     "type": "text",
+     "default": "bitcoin ethereum"
+    }
+   ]
+  },
+  {
+   "id": "value",
+   "title": "Pushed value",
+   "icon": "📌",
+   "category": "web",
+   "w": 3,
+   "h": 2,
+   "minW": 2,
+   "minH": 1,
+   "description": "A value sent from a webhook or a rule, such as a build state.",
+   "needs": [
+    "values"
+   ],
+   "options": [
+    {
+     "key": "key",
+     "label": "Value name",
+     "type": "text",
+     "default": "build"
+    },
+    {
+     "key": "label",
+     "label": "Label",
+     "type": "text",
+     "default": "Build"
+    }
+   ]
+  },
+  {
+   "id": "homeassistant",
+   "title": "Home Assistant",
+   "icon": "🏠",
+   "category": "web",
+   "w": 4,
+   "h": 3,
+   "minW": 3,
+   "minH": 2,
+   "description": "States of Home Assistant entities; tap a switch or light to toggle it.",
+   "needs": [],
+   "tool": "homeassistant",
+   "options": [
+    {
+     "key": "entities",
+     "label": "Entity ids, one per line",
+     "type": "textarea",
+     "default": "light.living_room\nsensor.outdoor_temperature"
+    }
+   ]
+  },
+  {
+   "id": "toolstatus",
+   "title": "Tool status",
+   "icon": "🔩",
+   "category": "tools",
+   "w": 4,
+   "h": 2,
+   "minW": 3,
+   "minH": 2,
+   "description": "Status, last error and quick actions of one tool. Long-press for its settings.",
+   "needs": [
+    "tools"
+   ],
+   "options": [
+    {
+     "key": "tool",
+     "label": "Tool",
+     "type": "tool",
+     "default": "hermes"
+    }
+   ]
+  },
+  {
+   "id": "settings",
+   "title": "Settings",
+   "icon": "🔧",
+   "category": "tools",
+   "w": 12,
+   "h": 6,
+   "minW": 4,
+   "minH": 3,
+   "description": "Every tool with its state; tap one to change its settings.",
+   "needs": [
+    "tools"
+   ],
+   "options": []
+  }
+ ]
+}

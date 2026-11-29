@@ -1,0 +1,54 @@
+diff --git a/src/syscall/exit.c b/src/syscall/exit.c
+index 0491ee6..84235c7 100644
+--- a/src/syscall/exit.c
++++ b/src/syscall/exit.c
+@@ -54,6 +54,12 @@ void translate_syscall_exit(Tracee *tracee)
+ 	word_t syscall_result;
+ 	int status;
+ 
++	/* An avoided syscall may have run as getpid(2) (see
++	 * push_regs): put its real result back before the
++	 * extensions look at it.  */
++	if (tracee->status < 0)
++		poke_reg(tracee, SYSARG_RESULT, (word_t) tracee->status);
++
+ 	status = notify_extensions(tracee, SYSCALL_EXIT_START, 0, 0);
+ 	if (status < 0) {
+ 		poke_reg(tracee, SYSARG_RESULT, (word_t) status);
+diff --git a/src/syscall/syscall.c b/src/syscall/syscall.c
+index 8991a40..c30bed3 100644
+--- a/src/syscall/syscall.c
++++ b/src/syscall/syscall.c
+@@ -141,6 +141,15 @@ void translate_syscall(Tracee *tracee)
+ 		else
+ 			tracee->status = 1;
+ 
++#if defined(ARCH_ARM_EABI)
++		/* An avoided syscall runs getpid(2) on ARM (see
++		 * push_regs), so its real result must be written at
++		 * the sysexit stage.  */
++		if (get_sysnum(tracee, CURRENT) == PR_void
++		    && tracee->restart_how == PTRACE_CONT)
++			tracee->restart_how = PTRACE_SYSCALL;
++#endif
++
+ 		/* Restore tracee's stack pointer now if it won't hit
+ 		 * the sysexit stage (i.e. when seccomp is enabled and
+ 		 * there's nothing else to do).  */
+diff --git a/src/tracee/reg.c b/src/tracee/reg.c
+index 338c26c..19fdbcb 100644
+--- a/src/tracee/reg.c
++++ b/src/tracee/reg.c
+@@ -382,7 +382,11 @@ int push_regs(Tracee *tracee)
+ 		 * ptrace-stop.  */
+ 		word_t current_sysnum = REG(tracee, CURRENT, SYSARG_NUM);
+ 		if (current_sysnum != REG(tracee, ORIGINAL, SYSARG_NUM)) {
+-			status = ptrace(PTRACE_SET_SYSCALL, tracee->pid, 0, current_sysnum);
++			/* Linux before 3.15 raises SIGILL for syscall -1
++			 * instead of skipping it, so run getpid(2) (20)
++			 * there: its result is replaced at sysexit.  */
++			status = ptrace(PTRACE_SET_SYSCALL, tracee->pid, 0,
++					current_sysnum == SYSCALL_AVOIDER ? 20 : current_sysnum);
+ 			if (status < 0)
+ 				note(tracee, WARNING, SYSTEM, "can't set the syscall number");
+ 		}

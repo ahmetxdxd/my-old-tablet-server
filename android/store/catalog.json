@@ -1,0 +1,1191 @@
+{
+ "version": 2,
+ "ref": "v4.0.0",
+ "items": [
+  {
+   "id": "hermes",
+   "name": "Hermes Agent",
+   "category": "AI",
+   "kind": "hermes",
+   "version": "0.22.5",
+   "default": true,
+   "description": "The AI agent behind Jarvis: tools, memory, messaging gateway.",
+   "license": "MIT",
+   "files": [
+    {
+     "path": "android/store/hermes/hermes-agent-0.22.5.tar.gz",
+     "sha256": "f7a86774f33b3b524bcc83474df5a620826cd92507d2ac77b6cbd295ffed5bb7",
+     "size": 19940505
+    },
+    {
+     "path": "android/store/hermes/wheels/aiohappyeyeballs-2.7.1-py3-none-any.whl",
+     "sha256": "9243213661e29250eb41368e5daa826fc017156c3b8a11440826b2e3ed376472",
+     "size": 15038
+    },
+    {
+     "path": "android/store/hermes/wheels/aiohttp-3.14.5-cp314-cp314-musllinux_1_2_armv7l.whl",
+     "sha256": "3edbece0379b8b4aaa67619b8aa2399bb66fce372cd5911098a434ea77220aa0",
+     "size": 1852695
+    },
+    {
+     "path": "android/store/hermes/wheels/aiosignal-1.4.0-py3-none-any.whl",
+     "sha256": "053243f8b92b990551949e63930a839ff0cf0b0ebbe0597b0f3fb19e1a0fe82e",
+     "size": 7490
+    },
+    {
+     "path": "android/store/hermes/wheels/annotated_doc-0.0.5-py3-none-any.whl",
+     "sha256": "117bac03a25ede5df5440e855b32d556049ca169ead221505badf432fed4b101",
+     "size": 5302
+    },
+    {
+     "path": "android/store/hermes/wheels/annotated_types-0.8.0-py3-none-any.whl",
+     "sha256": "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0",
+     "size": 13427
+    },
+    {
+     "path": "android/store/hermes/wheels/anyio-4.15.1-py3-none-any.whl",
+     "sha256": "6152fdbbf9a77fdec97731721bebf7c4c44f7c29b424b0065826173efc7ed101",
+     "size": 132079
+    },
+    {
+     "path": "android/store/hermes/wheels/attrs-26.1.0-py3-none-any.whl",
+     "sha256": "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309",
+     "size": 67548
+    },
+    {
+     "path": "android/store/hermes/wheels/certifi-2026.10.19-py3-none-any.whl",
+     "sha256": "42d35340cc5b9ba78e818ddbff0c5b1c2b779de448a340fd1b989f5fa8670e1b",
+     "size": 136464
+    },
+    {
+     "path": "android/store/hermes/wheels/charset_normalizer-3.5.2-cp314-cp314-musllinux_1_2_armv7l.whl",
+     "sha256": "1503bccbeb36d5527790c3930327704c39af22de3112f1b1666a9f3ce15ee204",
+     "size": 237098
+    },
+    {
+     "path": "android/store/hermes/wheels/click-8.5.0-py3-none-any.whl",
+     "sha256": "255bc9599cf7748b4b1a446ccc735421bd08a2ae529a8b88597d3de5664ee360",
+     "size": 125251
+    },
+    {
+     "path": "android/store/hermes/wheels/croniter-6.0.0-py2.py3-none-any.whl",
+     "sha256": "2f878c3856f17896979b2a4379ba1f09c83e374931ea15cc835c5dd2eee9b368",
+     "size": 25468
+    },
+    {
+     "path": "android/store/hermes/wheels/distro-1.9.0-py3-none-any.whl",
+     "sha256": "7bffd925d65168f85027d8da9af6bddab658135b840670a223589bc0c8ef02b2",
+     "size": 20277
+    },
+    {
+     "path": "android/store/hermes/wheels/edge_tts-7.3.1-py3-none-any.whl",
+     "sha256": "2a3c79d6235a7a736d681233823ce5492e829b43eb47beae49aa181237a8f9a4",
+     "size": 38908
+    },
+    {
+     "path": "android/store/hermes/wheels/fastapi-0.162.0-py3-none-any.whl",
+     "sha256": "3785963de305dd09912426cb81f2d230fce98ab3521cdfe97265c8d14983128c",
+     "size": 148912
+    },
+    {
+     "path": "android/store/hermes/wheels/fire-0.7.1-py3-none-any.whl",
+     "sha256": "e43fd8a5033a9001e7e2973bab96070694b9f12f2e0ecf96d4683971b5ab1882",
+     "size": 115945
+    },
+    {
+     "path": "android/store/hermes/wheels/frozenlist-1.8.0-cp314-cp314-musllinux_1_2_armv7l.whl",
+     "sha256": "33f48f51a446114bc5d251fb2954ab0164d5be02ad3382abcbfe07e2531d650f",
+     "size": 240542
+    },
+    {
+     "path": "android/store/hermes/wheels/h11-0.16.0-py3-none-any.whl",
+     "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+     "size": 37515
+    },
+    {
+     "path": "android/store/hermes/wheels/httpcore-1.0.9-py3-none-any.whl",
+     "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+     "size": 78784
+    },
+    {
+     "path": "android/store/hermes/wheels/httpx-0.28.1-py3-none-any.whl",
+     "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad",
+     "size": 73517
+    },
+    {
+     "path": "android/store/hermes/wheels/idna-3.20-py3-none-any.whl",
+     "sha256": "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c",
+     "size": 69583
+    },
+    {
+     "path": "android/store/hermes/wheels/jinja2-3.1.6-py3-none-any.whl",
+     "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+     "size": 134899
+    },
+    {
+     "path": "android/store/hermes/wheels/jiter-0.17.0-cp314-cp314-linux_armv7l.whl",
+     "sha256": "b9e35e55c79881f7ef05970d8e27a8afff0ed7282e15f797b75695324c4c29b3",
+     "size": 293430
+    },
+    {
+     "path": "android/store/hermes/wheels/markdown-3.10.2-py3-none-any.whl",
+     "sha256": "e91464b71ae3ee7afd3017d9f358ef0baf158fd9a298db92f1d4761133824c36",
+     "size": 108180
+    },
+    {
+     "path": "android/store/hermes/wheels/markdown_it_py-4.2.0-py3-none-any.whl",
+     "sha256": "9f7ebbcd14fe59494226453aed97c1070d83f8d24b6fc3a3bcf9a38092641c4a",
+     "size": 91687
+    },
+    {
+     "path": "android/store/hermes/wheels/markupsafe-3.0.4-cp314-cp314-musllinux_1_2_armv7l.whl",
+     "sha256": "340cbb1957ba99929cbf19a75626d36ba1ae21d1730b287d1cf7f824a20c4fc7",
+     "size": 22674
+    },
+    {
+     "path": "android/store/hermes/wheels/mdurl-0.1.2-py3-none-any.whl",
+     "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+     "size": 9979
+    },
+    {
+     "path": "android/store/hermes/wheels/multidict-7.2.1-cp314-cp314-musllinux_1_2_armv7l.whl",
+     "sha256": "8c3ff4f5c376df7126695a52af61e6084b69c9e52dcb9f4713e71ce9819e1bfd",
+     "size": 459258
+    },
+    {
+     "path": "android/store/hermes/wheels/openai-2.24.0-py3-none-any.whl",
+     "sha256": "fed30480d7d6c884303287bde864980a4b137b60553ffbcf9ab4a233b7a73d94",
+     "size": 1120122
+    },
+    {
+     "path": "android/store/hermes/wheels/opentelemetry_api-1.45.2-py3-none-any.whl",
+     "sha256": "2cbd737377e710ee740d261c94e93fa0f08e6d037c18f17513cc0a2d94479a34",
+     "size": 60335
+    },
+    {
+     "path": "android/store/hermes/wheels/packaging-26.0-py3-none-any.whl",
+     "sha256": "b36f1fef9334a5588b4166f8bcd26a14e521f2b55e6b9de3aaa80d3ff7a37529",
+     "size": 74366
+    },
+    {
+     "path": "android/store/hermes/wheels/pathspec-1.1.1-py3-none-any.whl",
+     "sha256": "a00ce642f577bf7f473932318056212bc4f8bfdf53128c78bbd5af0b9b20b189",
+     "size": 57328
+    },
+    {
+     "path": "android/store/hermes/wheels/prompt_toolkit-3.0.52-py3-none-any.whl",
+     "sha256": "9aac639a3bbd33284347de5ad8d68ecc044b91a762dc39b7c21095fcd6a19955",
+     "size": 391431
+    },
+    {
+     "path": "android/store/hermes/wheels/propcache-0.5.4-cp314-cp314-musllinux_1_2_armv7l.whl",
+     "sha256": "4e985382be6d15da8d0c2710a6fa7b9070fc9ecdeefb7f580e88373984ec8be3",
+     "size": 216947
+    },
+    {
+     "path": "android/store/hermes/wheels/psutil-7.2.2-cp36-abi3-linux_armv7l.whl",
+     "sha256": "694d80629dba7b117d4849fbe5f6a13b6f3097dc2d9711187f0e0adfc6e12ba3",
+     "size": 150257
+    },
+    {
+     "path": "android/store/hermes/wheels/ptyprocess-0.7.0-py2.py3-none-any.whl",
+     "sha256": "4b41f3967fce3af57cc7e94b888626c18bf37a083e3651ca8feeb66d492fef35",
+     "size": 13993
+    },
+    {
+     "path": "android/store/hermes/wheels/pydantic-2.13.4-py3-none-any.whl",
+     "sha256": "45a282cde31d808236fd7ea9d919b128653c8b38b393d1c4ab335c62924d9aba",
+     "size": 472262
+    },
+    {
+     "path": "android/store/hermes/wheels/pydantic_core-2.46.4-cp314-cp314-musllinux_1_1_armv7l.whl",
+     "sha256": "b8458003118a712e66286df6a707db01c52c0f52f7db8e4a38f0da1d3b94fc4e",
+     "size": 2323990
+    },
+    {
+     "path": "android/store/hermes/wheels/pygments-2.21.0-py3-none-any.whl",
+     "sha256": "2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9",
+     "size": 1250147
+    },
+    {
+     "path": "android/store/hermes/wheels/pyjwt-2.15.1-py3-none-any.whl",
+     "sha256": "42d59d631f7768a1028a64c7ff581a9bf7519804daf91fc5b6c56e30eec5e193",
+     "size": 33860
+    },
+    {
+     "path": "android/store/hermes/wheels/python_dateutil-4.0.0-py3-none-any.whl",
+     "sha256": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+     "size": 92853
+    },
+    {
+     "path": "android/store/hermes/wheels/python_dotenv-1.2.2-py3-none-any.whl",
+     "sha256": "1d8214789a24de455a8b8bd8ae6fe3c6b69a5e3d64aa8a8e5d68e694bbcb285a",
+     "size": 22101
+    },
+    {
+     "path": "android/store/hermes/wheels/python_multipart-0.0.33-py3-none-any.whl",
+     "sha256": "8f16c07b36add9da6b2ee87d3efcaf0a45a6de9c3d0a5dd94e9ccf7675a7bc45",
+     "size": 32253
+    },
+    {
+     "path": "android/store/hermes/wheels/pytz-2026.6-py2.py3-none-any.whl",
+     "sha256": "7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3",
+     "size": 506321
+    },
+    {
+     "path": "android/store/hermes/wheels/pyyaml-6.0.3-cp314-cp314-linux_armv7l.whl",
+     "sha256": "95e9e9a97a3df45a67a332bf1ead88ca4c9ce3d1d1e8a8b2e798d7acd465914f",
+     "size": 45464
+    },
+    {
+     "path": "android/store/hermes/wheels/requests-2.33.0-py3-none-any.whl",
+     "sha256": "3324635456fa185245e24865e810cecec7b4caf933d7eb133dcde67d48cee69b",
+     "size": 65017
+    },
+    {
+     "path": "android/store/hermes/wheels/rich-14.3.3-py3-none-any.whl",
+     "sha256": "793431c1f8619afa7d3b52b2cdec859562b950ea0d4b6b505397612db8d5362d",
+     "size": 310458
+    },
+    {
+     "path": "android/store/hermes/wheels/ruamel.yaml-0.18.16-py3-none-any.whl",
+     "sha256": "048f26d64245bae57a4f9ef6feb5b552a386830ef7a826f235ffb804c59efbba",
+     "size": 119858
+    },
+    {
+     "path": "android/store/hermes/wheels/ruamel_yaml_clib-0.2.15-cp314-cp314-linux_armv7l.whl",
+     "sha256": "d4116cd72bc6b636a374b00b4d8c22d60964cc6e1790881042ee9aaf46aba23b",
+     "size": 752186
+    },
+    {
+     "path": "android/store/hermes/wheels/sniffio-1.3.1-py3-none-any.whl",
+     "sha256": "2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2",
+     "size": 10235
+    },
+    {
+     "path": "android/store/hermes/wheels/snowballstemmer-3.1.1-py3-none-any.whl",
+     "sha256": "7e207fa178741da09cdee59d3ecec3827ad5f92b1fc5c9ff3755b639f71f5752",
+     "size": 104164
+    },
+    {
+     "path": "android/store/hermes/wheels/socksio-1.0.0-py3-none-any.whl",
+     "sha256": "95dc1f15f9b34e8d7b16f06d74b8ccf48f609af32ab33c608d08761c5dcbb1f3",
+     "size": 12763
+    },
+    {
+     "path": "android/store/hermes/wheels/starlette-1.10.0-py3-none-any.whl",
+     "sha256": "478c0ab3b4ced6e82719849c118fa406f0278a3499c1a898cd15cd31bdc38ce4",
+     "size": 80571
+    },
+    {
+     "path": "android/store/hermes/wheels/tabulate-0.10.0-py3-none-any.whl",
+     "sha256": "f0b0622e567335c8fabaaa659f1b33bcb6ddfe2e496071b743aa113f8774f2d3",
+     "size": 39814
+    },
+    {
+     "path": "android/store/hermes/wheels/tenacity-9.1.4-py3-none-any.whl",
+     "sha256": "6095a360c919085f28c6527de529e76a06ad89b23659fa881ae0649b867a9d55",
+     "size": 28926
+    },
+    {
+     "path": "android/store/hermes/wheels/termcolor-3.3.0-py3-none-any.whl",
+     "sha256": "cf642efadaf0a8ebbbf4bc7a31cec2f9b5f21a9f726f4ccbb08192c9c26f43a5",
+     "size": 7734
+    },
+    {
+     "path": "android/store/hermes/wheels/tomli_w-1.2.0-py3-none-any.whl",
+     "sha256": "188306098d013b691fcadc011abd66727d3c414c571bb01b1a174ba8c983cf90",
+     "size": 6675
+    },
+    {
+     "path": "android/store/hermes/wheels/tqdm-4.70.1-py3-none-any.whl",
+     "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73",
+     "size": 80199
+    },
+    {
+     "path": "android/store/hermes/wheels/truststore-0.10.4-py3-none-any.whl",
+     "sha256": "adaeaecf1cbb5f4de3b1959b42d41f6fab57b2b1666adb59e89cb0b53361d981",
+     "size": 18660
+    },
+    {
+     "path": "android/store/hermes/wheels/typing_extensions-4.16.0-py3-none-any.whl",
+     "sha256": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+     "size": 45571
+    },
+    {
+     "path": "android/store/hermes/wheels/typing_inspection-0.4.4-py3-none-any.whl",
+     "sha256": "65b8397ba37ccbce054456aaccddfc91e6e3083c92824df348d96ca832f3f147",
+     "size": 14750
+    },
+    {
+     "path": "android/store/hermes/wheels/tzdata-2026.6-py2.py3-none-any.whl",
+     "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+     "size": 348210
+    },
+    {
+     "path": "android/store/hermes/wheels/urllib3-2.8.0-py3-none-any.whl",
+     "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3",
+     "size": 135717
+    },
+    {
+     "path": "android/store/hermes/wheels/uvicorn-0.54.0-py3-none-any.whl",
+     "sha256": "505bdb0f318731d45f1f712071fc781a8981f6847a31c902c9f5e652d4f67faf",
+     "size": 87427
+    },
+    {
+     "path": "android/store/hermes/wheels/wcwidth-0.9.4-py3-none-any.whl",
+     "sha256": "901eace6d2dd25ebb917d0ce5db18e5c537e1504c905cf32f0d006c12098b05d",
+     "size": 301806
+    },
+    {
+     "path": "android/store/hermes/wheels/websockets-15.0.1-py3-none-any.whl",
+     "sha256": "f7a866fbc1e97b5c617ee4116daaa09b722101d4a3c170c787450ba409f9736f",
+     "size": 169743
+    },
+    {
+     "path": "android/store/hermes/wheels/yarl-1.25.1-cp314-cp314-musllinux_1_2_armv7l.whl",
+     "sha256": "f38a70074041d3b7e138e452799f5174198bae5bd5ab2000917badf403908c5f",
+     "size": 107996
+    }
+   ]
+  },
+  {
+   "id": "numpy",
+   "name": "Wake word engine",
+   "category": "AI",
+   "kind": "runtime",
+   "version": "2.4.6",
+   "description": "numpy, for \"Hey Jarvis\" on tablets without root.",
+   "license": "BSD",
+   "files": [
+    {
+     "path": "android/store/runtime/numpy-armv7.tar.gz",
+     "sha256": "c980a5a60936d56071a68b27139c0c7e23d9367a2854c43f55229ad9112a07db",
+     "size": 8390798
+    }
+   ]
+  },
+  {
+   "id": "vlc",
+   "name": "VLC",
+   "category": "Media",
+   "icon": "🎬",
+   "kind": "apk",
+   "source": "web",
+   "helper": true,
+   "package": "org.videolan.vlc",
+   "version": "2.0.6",
+   "description": "Video and music player",
+   "license": "GPL-2.0-or-later",
+   "min_sdk": 8,
+   "files": [
+    {
+     "path": "vlc.apk",
+     "url": "https://get.videolan.org/vlc-android/2.0.6/VLC-Android-2.0.6-ARMv7.apk",
+     "sha256": "9979ac8e8174b5af381780f5a8b45365e0e9b8802a59856617180457c5c14f6f",
+     "size": 16876349
+    }
+   ]
+  },
+  {
+   "id": "skytube",
+   "name": "SkyTube Extra",
+   "category": "Media",
+   "icon": "📺",
+   "kind": "apk",
+   "source": "web",
+   "helper": true,
+   "package": "free.rm.skytube.extra",
+   "version": "2.999",
+   "description": "YouTube client that still works on KitKat",
+   "license": "GPL-3.0-or-later",
+   "min_sdk": 19,
+   "files": [
+    {
+     "path": "skytube.apk",
+     "url": "https://github.com/SkyTubeTeam/SkyTube/releases/download/v2.999/SkyTube-Extra-2.999.apk",
+     "sha256": "20b2d6420c4c51591b926160180847094344ecc0bf9b49b10ea38fb80fdb7fc1",
+     "size": 10764959
+    }
+   ]
+  },
+  {
+   "id": "snapclient",
+   "name": "Snapcast",
+   "category": "Media",
+   "icon": "🔊",
+   "kind": "apk",
+   "source": "web",
+   "helper": true,
+   "package": "de.badaix.snapcast",
+   "version": "0.15.1",
+   "description": "Use the tablet as a speaker",
+   "license": "GPL-3.0-or-later",
+   "min_sdk": 16,
+   "files": [
+    {
+     "path": "snapclient.apk",
+     "url": "https://github.com/snapcast/snapdroid/releases/download/v0.15.1/Snapcast_0.15.1.apk",
+     "sha256": "31ace258f74a2d8528cf5a75d737cec63aac01411cc32783c83b836079d1ec3e",
+     "size": 3117770
+    }
+   ]
+  },
+  {
+   "id": "transistor",
+   "name": "Transistor",
+   "category": "Media",
+   "icon": "📻",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "org.y20k.transistor",
+   "version": "3.2.4",
+   "description": "Internet radio with a simple station list",
+   "license": "MIT",
+   "min_sdk": 19,
+   "files": [
+    {
+     "path": "org.y20k.transistor_71.apk",
+     "url": "https://f-droid.org/archive/org.y20k.transistor_71.apk",
+     "sha256": "52aa7625b84113063a6f8e898e841587fcec70adb6c7f38b7efac458ac326dbd",
+     "size": 2168906
+    }
+   ]
+  },
+  {
+   "id": "antennapod",
+   "name": "AntennaPod",
+   "category": "Media",
+   "icon": "🎧",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "de.danoeh.antennapod",
+   "version": "2.7.1",
+   "description": "Podcast player",
+   "license": "GPL-3.0-only",
+   "min_sdk": 19,
+   "files": [
+    {
+     "path": "de.danoeh.antennapod_2070195.apk",
+     "url": "https://f-droid.org/archive/de.danoeh.antennapod_2070195.apk",
+     "sha256": "affc1872b777cb82a84dfa6341a8adbcf60da541a0e96788637e2603bd7d136b",
+     "size": 11471831
+    }
+   ]
+  },
+  {
+   "id": "kore",
+   "name": "Kore",
+   "category": "Media",
+   "icon": "📡",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "org.xbmc.kore",
+   "version": "v2.5.3",
+   "description": "Remote control for Kodi",
+   "license": "Apache-2.0",
+   "min_sdk": 15,
+   "files": [
+    {
+     "path": "org.xbmc.kore_29.apk",
+     "url": "https://f-droid.org/repo/org.xbmc.kore_29.apk",
+     "sha256": "1e1d97c57796f4fff3418c03ecfe2f3332441985a257c4ad693f567711303a74",
+     "size": 3837215
+    }
+   ]
+  },
+  {
+   "id": "yt-dlp",
+   "name": "yt-dlp",
+   "category": "Media",
+   "kind": "wheel",
+   "module": "yt_dlp",
+   "version": "2026.10.26",
+   "license": "Unlicense",
+   "description": "Lets `tablet yt`, `watch` and `anime play` find the stream of a YouTube link.",
+   "files": [
+    {
+     "path": "yt_dlp-2026.10.26-py3-none-any.whl",
+     "url": "https://files.pythonhosted.org/packages/7f/3d/16ea7d5638cf585991f2c5705e8083688dde633d32d0871f2404e0f4d827/yt_dlp-2026.10.26-py3-none-any.whl",
+     "sha256": "a05c5b5d8562f7e8a62f5334348b406af4930d56d3a65f8021d14af0e22339ae",
+     "size": 3186201
+    }
+   ]
+  },
+  {
+   "id": "lightning",
+   "name": "Lightning Browser",
+   "category": "Internet",
+   "icon": "🌍",
+   "kind": "apk",
+   "source": "fdroid",
+   "helper": true,
+   "package": "acr.browser.lightning",
+   "version": "4.4.1",
+   "description": "Light web browser with an ad blocker",
+   "license": "MPL-2.0",
+   "min_sdk": 14,
+   "files": [
+    {
+     "path": "lightning.apk",
+     "url": "https://f-droid.org/archive/acr.browser.lightning_90.apk",
+     "sha256": "51268879a99bac4fd16cf7fe6022b25c5d7930bd658c632baec5522afc27a488",
+     "size": 2351482
+    }
+   ]
+  },
+  {
+   "id": "fennec",
+   "name": "Fennec F-Droid",
+   "category": "Internet",
+   "icon": "🌐",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "org.mozilla.fennec_fdroid",
+   "version": "68.12.0",
+   "description": "Firefox-based browser",
+   "license": "MPL-2.0",
+   "min_sdk": 16,
+   "files": [
+    {
+     "path": "org.mozilla.fennec_fdroid_689400.apk",
+     "url": "https://f-droid.org/archive/org.mozilla.fennec_fdroid_689400.apk",
+     "sha256": "22ae009aedbe64c528ceb16021a9c23c4f7c68269849cd5a8c7a2f20136217e4",
+     "size": 55233037
+    }
+   ]
+  },
+  {
+   "id": "k9",
+   "name": "K-9 Mail",
+   "category": "Internet",
+   "icon": "✉",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "com.fsck.k9",
+   "version": "5.600",
+   "description": "E-mail client",
+   "license": "Apache-2.0",
+   "min_sdk": 15,
+   "files": [
+    {
+     "path": "com.fsck.k9_26000.apk",
+     "url": "https://f-droid.org/archive/com.fsck.k9_26000.apk",
+     "sha256": "3b34dd3efc6c5c97c11708af592e0fb36058fbdce2e6f99e1b2b44e542e710ea",
+     "size": 4817427
+    }
+   ]
+  },
+  {
+   "id": "telegram",
+   "name": "Telegram FOSS",
+   "category": "Internet",
+   "icon": "✈",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "org.telegram.messenger",
+   "version": "10.14.3",
+   "description": "Telegram FOSS messenger",
+   "license": "GPL-2.0-or-later",
+   "min_sdk": 19,
+   "files": [
+    {
+     "path": "org.telegram.messenger_49279.apk",
+     "url": "https://f-droid.org/archive/org.telegram.messenger_49279.apk",
+     "sha256": "9d542895a7f6877e843c6860a07b2e3b432a2fe587d087ba8ea50423fbd58fa2",
+     "size": 82930650
+    }
+   ]
+  },
+  {
+   "id": "wikipedia",
+   "name": "Wikipedia",
+   "category": "Internet",
+   "icon": "📖",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "org.wikipedia",
+   "version": "r/2.7.276-r-2019-03-27",
+   "description": "Wikipedia",
+   "license": "Apache-2.0",
+   "min_sdk": 19,
+   "files": [
+    {
+     "path": "org.wikipedia_276.apk",
+     "url": "https://f-droid.org/archive/org.wikipedia_276.apk",
+     "sha256": "9f9fec1420438918e353fc8ba2e7d6600d83c7b412bd5508d26d2d19ac255cc5",
+     "size": 17756253
+    }
+   ]
+  },
+  {
+   "id": "kiwix",
+   "name": "Kiwix",
+   "category": "Internet",
+   "icon": "📚",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "org.kiwix.kiwixmobile",
+   "version": "2.4",
+   "description": "Wikipedia and other sites offline",
+   "license": "GPL-3.0-only",
+   "min_sdk": 14,
+   "files": [
+    {
+     "path": "org.kiwix.kiwixmobile_55.apk",
+     "url": "https://f-droid.org/archive/org.kiwix.kiwixmobile_55.apk",
+     "sha256": "8f70c251c969a4bb71a278da4a0bd57c2dea2f84c4429568672805814cc2aa31",
+     "size": 39892935
+    }
+   ]
+  },
+  {
+   "id": "kdeconnect",
+   "name": "KDE Connect",
+   "category": "Internet",
+   "icon": "🔗",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "org.kde.kdeconnect_tp",
+   "version": "1.21.1",
+   "description": "Share files and the clipboard with the PC",
+   "license": "GPL-3.0-only",
+   "min_sdk": 14,
+   "files": [
+    {
+     "path": "org.kde.kdeconnect_tp_12101.apk",
+     "url": "https://f-droid.org/archive/org.kde.kdeconnect_tp_12101.apk",
+     "sha256": "4855ec3f6bb6ee102624c65f6233ff0060a8e9bab712d0ebcca8c4e445e894ff",
+     "size": 7248165
+    }
+   ]
+  },
+  {
+   "id": "connectbot",
+   "name": "ConnectBot",
+   "category": "Internet",
+   "icon": "🔌",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "org.connectbot",
+   "version": "1.9.13-oss",
+   "description": "SSH client",
+   "license": "Apache-2.0",
+   "min_sdk": 16,
+   "files": [
+    {
+     "path": "org.connectbot_10913000.apk",
+     "url": "https://f-droid.org/archive/org.connectbot_10913000.apk",
+     "sha256": "eeb06ef58d4e35e7831eaebd4cf766c2a24e346fffadd2c9127dd0ba368b711d",
+     "size": 6808620
+    }
+   ]
+  },
+  {
+   "id": "nextcloud",
+   "name": "Nextcloud",
+   "category": "Internet",
+   "icon": "☁",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "com.nextcloud.client",
+   "version": "3.13.1",
+   "description": "Nextcloud files",
+   "license": "GPL-2.0-only",
+   "min_sdk": 18,
+   "files": [
+    {
+     "path": "com.nextcloud.client_30130190.apk",
+     "url": "https://f-droid.org/archive/com.nextcloud.client_30130190.apk",
+     "sha256": "cd5c994086c2abc2b21d08f68cb816f8d76b0987820fa4b5ca6348b04c043497",
+     "size": 16862273
+    }
+   ]
+  },
+  {
+   "id": "bvnc",
+   "name": "bVNC",
+   "category": "Tools",
+   "icon": "💻",
+   "kind": "apk",
+   "source": "web",
+   "helper": true,
+   "package": "com.iiordanov.freebVNC",
+   "version": "5.1.0",
+   "description": "Second-screen / remote desktop client",
+   "license": "GPL-3.0-or-later",
+   "min_sdk": 14,
+   "files": [
+    {
+     "path": "bvnc.apk",
+     "url": "https://github.com/iiordanov/remote-desktop-clients/releases/download/v5.1.0/freebVNC-v5.1.0_1-final.apk",
+     "sha256": "3838fec5ef13c27cdb8d1747661968cc3b9483af6c5291a341bcbaad0e2ce203",
+     "size": 18573246
+    }
+   ]
+  },
+  {
+   "id": "terminal",
+   "name": "Terminal Emulator",
+   "category": "Tools",
+   "icon": "📟",
+   "kind": "apk",
+   "source": "fdroid",
+   "helper": true,
+   "package": "jackpal.androidterm",
+   "version": "1.0.70",
+   "description": "Linux console",
+   "license": "Apache-2.0",
+   "min_sdk": 4,
+   "files": [
+    {
+     "path": "terminal-emulator.apk",
+     "url": "https://f-droid.org/archive/jackpal.androidterm_72.apk",
+     "sha256": "95095176ca3fa421102352ecaea0fffb6d13527db023967a7cfa280f7bc05cb5",
+     "size": 568339
+    }
+   ]
+  },
+  {
+   "id": "fdroid",
+   "name": "F-Droid",
+   "category": "Tools",
+   "icon": "📦",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "org.fdroid.fdroid",
+   "version": "1.12.1",
+   "description": "The F-Droid app store itself",
+   "license": "GPL-3.0-or-later",
+   "min_sdk": 14,
+   "files": [
+    {
+     "path": "org.fdroid.fdroid_1012051.apk",
+     "url": "https://f-droid.org/archive/org.fdroid.fdroid_1012051.apk",
+     "sha256": "49128b38ccf5cb2676435dba1c6143f78a4e33dcd8bbca91a529881c94528ab5",
+     "size": 8605919
+    }
+   ]
+  },
+  {
+   "id": "amaze",
+   "name": "Amaze File Manager",
+   "category": "Tools",
+   "icon": "📁",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "com.amaze.filemanager",
+   "version": "3.10",
+   "description": "File manager",
+   "license": "GPL-3.0-or-later",
+   "min_sdk": 19,
+   "files": [
+    {
+     "path": "com.amaze.filemanager_121.apk",
+     "url": "https://f-droid.org/archive/com.amaze.filemanager_121.apk",
+     "sha256": "aa51fc54e09c472f2f02f5687dfebd674ca90013606f623802bb35b829a75382",
+     "size": 10172888
+    }
+   ]
+  },
+  {
+   "id": "opencamera",
+   "name": "Open Camera",
+   "category": "Tools",
+   "icon": "📷",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "net.sourceforge.opencamera",
+   "version": "1.53.1",
+   "description": "Camera app",
+   "license": "GPL-3.0-or-later",
+   "min_sdk": 15,
+   "files": [
+    {
+     "path": "net.sourceforge.opencamera_90.apk",
+     "url": "https://f-droid.org/archive/net.sourceforge.opencamera_90.apk",
+     "sha256": "3b58721af4a79f42f5e6f6832a998493719b519f0d65d942d15a9593845049e4",
+     "size": 4884218
+    }
+   ]
+  },
+  {
+   "id": "markor",
+   "name": "Markor",
+   "category": "Tools",
+   "icon": "📝",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "net.gsantner.markor",
+   "version": "2.16.1",
+   "description": "Notes and to-do lists in plain text",
+   "license": "Apache-2.0",
+   "min_sdk": 18,
+   "files": [
+    {
+     "path": "net.gsantner.markor_163.apk",
+     "url": "https://f-droid.org/repo/net.gsantner.markor_163.apk",
+     "sha256": "3f9f260dc3e32a1281cb8803eea6f926eef897579f68a5d35f922523974b84b9",
+     "size": 12054040
+    }
+   ]
+  },
+  {
+   "id": "keepassdx",
+   "name": "KeePassDX Passkey Vault",
+   "category": "Tools",
+   "icon": "🔐",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "com.kunzisoft.keepass.libre",
+   "version": "4.5.8",
+   "description": "Password manager",
+   "license": "GPL-3.0-or-later",
+   "min_sdk": 19,
+   "files": [
+    {
+     "path": "com.kunzisoft.keepass.libre_45800.apk",
+     "url": "https://f-droid.org/repo/com.kunzisoft.keepass.libre_45800.apk",
+     "sha256": "8b3c1818aebfb9196814eb2eea39da897b8f18e2404aa5b47f603fc56641c593",
+     "size": 16778665
+    }
+   ]
+  },
+  {
+   "id": "barcode",
+   "name": "Barcode Scanner",
+   "category": "Tools",
+   "icon": "🔳",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "com.google.zxing.client.android",
+   "version": "4.7.8",
+   "description": "QR and barcode scanner",
+   "license": "Apache-2.0",
+   "min_sdk": 19,
+   "files": [
+    {
+     "path": "com.google.zxing.client.android_108.apk",
+     "url": "https://f-droid.org/archive/com.google.zxing.client.android_108.apk",
+     "sha256": "2ed4c2661ed0e2e56b2980d59291dacd58040d219cb7e83b3f6db1102d2ed483",
+     "size": 771339
+    }
+   ]
+  },
+  {
+   "id": "calculator",
+   "name": "Calculator",
+   "category": "Tools",
+   "icon": "🔢",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "com.simplemobiletools.calculator",
+   "version": "4.2.0",
+   "description": "Calculator",
+   "license": "GPL-3.0-only",
+   "min_sdk": 16,
+   "files": [
+    {
+     "path": "com.simplemobiletools.calculator_22.apk",
+     "url": "https://f-droid.org/archive/com.simplemobiletools.calculator_22.apk",
+     "sha256": "6dfd8fdd46858c9e7d477bc89856d99961f1b759b79b44461841d18518e7902f",
+     "size": 4320511
+    }
+   ]
+  },
+  {
+   "id": "gallery",
+   "name": "Gallery",
+   "category": "Tools",
+   "icon": "🌅",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "com.simplemobiletools.gallery",
+   "version": "4.6.5",
+   "description": "Photo gallery",
+   "license": "Apache-2.0",
+   "min_sdk": 16,
+   "files": [
+    {
+     "path": "com.simplemobiletools.gallery_201.apk",
+     "url": "https://f-droid.org/archive/com.simplemobiletools.gallery_201.apk",
+     "sha256": "8e9fe294afd166e8910ff78c5a3899f0c33f353c095d70e92aa5dbca4010e298",
+     "size": 9871768
+    }
+   ]
+  },
+  {
+   "id": "clock",
+   "name": "Clock",
+   "category": "Tools",
+   "icon": "⏰",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "com.simplemobiletools.clock",
+   "version": "4.3.0",
+   "description": "Clock, alarm, timer and stopwatch",
+   "license": "GPL-3.0-only",
+   "min_sdk": 16,
+   "files": [
+    {
+     "path": "com.simplemobiletools.clock_10.apk",
+     "url": "https://f-droid.org/archive/com.simplemobiletools.clock_10.apk",
+     "sha256": "2e0ae3e32e34f160f402fb894b729c27c2489aba56b040b9ec400f210572dd54",
+     "size": 4934710
+    }
+   ]
+  },
+  {
+   "id": "syncthing",
+   "name": "Syncthing",
+   "category": "Tools",
+   "icon": "🔄",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "com.nutomic.syncthingandroid",
+   "version": "1.22.1.1",
+   "description": "Keep folders in sync with the PC",
+   "license": "MPL-2.0",
+   "min_sdk": 16,
+   "files": [
+    {
+     "path": "com.nutomic.syncthingandroid_4325.apk",
+     "url": "https://f-droid.org/archive/com.nutomic.syncthingandroid_4325.apk",
+     "sha256": "dfbcaa3aeb70fe04fba04b17a1a1e296b5f4229d284767b28fff28001a76ba1f",
+     "size": 44924704
+    }
+   ]
+  },
+  {
+   "id": "osmand",
+   "name": "OsmAnd~",
+   "category": "Tools",
+   "icon": "🚩",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "net.osmand.plus",
+   "version": "4.0.9",
+   "description": "Offline maps and navigation",
+   "license": "GPL-3.0-only",
+   "min_sdk": 15,
+   "files": [
+    {
+     "path": "net.osmand.plus_409.apk",
+     "url": "https://f-droid.org/archive/net.osmand.plus_409.apk",
+     "sha256": "37d2e3170b9b45ac6d163b4f71f920f74ad0052771e4ff81e920d3c3b811eff1",
+     "size": 98761094
+    }
+   ]
+  },
+  {
+   "id": "2048",
+   "name": "2048",
+   "category": "Games",
+   "icon": "🎲",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "com.uberspot.a2048",
+   "version": "2.2",
+   "description": "The 2048 puzzle",
+   "license": "MIT",
+   "min_sdk": 14,
+   "files": [
+    {
+     "path": "com.uberspot.a2048_25.apk",
+     "url": "https://f-droid.org/archive/com.uberspot.a2048_25.apk",
+     "sha256": "7c66ccdf3d1fb9fd18d2a088f34bde4069c1107e4fc4b787b18012d7021df17f",
+     "size": 878975
+    }
+   ]
+  },
+  {
+   "id": "frozenbubble",
+   "name": "Frozen Bubble",
+   "category": "Games",
+   "icon": "🔵",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "org.jfedor.frozenbubble",
+   "version": "4.4",
+   "description": "Bubble shooter",
+   "license": "GPL-2.0-or-later",
+   "min_sdk": 12,
+   "files": [
+    {
+     "path": "org.jfedor.frozenbubble_54.apk",
+     "url": "https://f-droid.org/archive/org.jfedor.frozenbubble_54.apk",
+     "sha256": "bf291a12e88c84e559bd4f0faf99163a6a5b55da995df69ef10f888c6bba77e4",
+     "size": 8804914
+    }
+   ]
+  },
+  {
+   "id": "pixeldungeon",
+   "name": "Shattered Pixel Dungeon",
+   "category": "Games",
+   "icon": "⚔",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "com.shatteredpixel.shatteredpixeldungeon",
+   "version": "3.2.1",
+   "description": "Roguelike dungeon crawler",
+   "license": "GPL-3.0-only",
+   "min_sdk": 19,
+   "files": [
+    {
+     "path": "com.shatteredpixel.shatteredpixeldungeon_861.apk",
+     "url": "https://f-droid.org/archive/com.shatteredpixel.shatteredpixeldungeon_861.apk",
+     "sha256": "fba5d802eb900cb69d73171db8a2acf51ca9dd4d6809e1614a47f8bc770a2f9f",
+     "size": 29456746
+    }
+   ]
+  },
+  {
+   "id": "luanti",
+   "name": "Luanti",
+   "category": "Games",
+   "icon": "🌲",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "net.minetest.minetest",
+   "version": "5.6.1",
+   "description": "Block building game (Minetest)",
+   "license": "LGPL-2.1-or-later",
+   "min_sdk": 16,
+   "files": [
+    {
+     "path": "net.minetest.minetest_42.apk",
+     "url": "https://f-droid.org/archive/net.minetest.minetest_42.apk",
+     "sha256": "2d68097035e37a6fd2b8c00614b3e1263feba9fb11538989235c445e7d8a5189",
+     "size": 35627701
+    }
+   ]
+  },
+  {
+   "id": "solitaire",
+   "name": "Simple Solitaire Collection",
+   "category": "Games",
+   "icon": "🃏",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "de.tobiasbielefeld.solitaire",
+   "version": "3.13",
+   "description": "Solitaire collection",
+   "license": "GPL-3.0-or-later",
+   "min_sdk": 11,
+   "files": [
+    {
+     "path": "de.tobiasbielefeld.solitaire_71.apk",
+     "url": "https://f-droid.org/repo/de.tobiasbielefeld.solitaire_71.apk",
+     "sha256": "fdfaf7cad18e4416989b337b5c60b71158c54652384e564fe3e6386421504220",
+     "size": 16738109
+    }
+   ]
+  },
+  {
+   "id": "blockinger",
+   "name": "Blockinger",
+   "category": "Games",
+   "icon": "🔲",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "org.blockinger.game",
+   "version": "1.8.2",
+   "description": "Falling blocks",
+   "license": "GPL-3.0-or-later",
+   "min_sdk": 8,
+   "files": [
+    {
+     "path": "org.blockinger.game_14.apk",
+     "url": "https://f-droid.org/archive/org.blockinger.game_14.apk",
+     "sha256": "0c51e2255401eeb16ada6ea4eaa8aec1c2b715a789b12a004355a3812fe1c111",
+     "size": 641873
+    }
+   ]
+  },
+  {
+   "id": "ppsspp",
+   "name": "PPSSPP",
+   "category": "Games",
+   "icon": "🎮",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "org.ppsspp.ppsspp",
+   "version": "1.19.3",
+   "description": "PSP emulator",
+   "license": "GPL-2.0-or-later",
+   "min_sdk": 9,
+   "files": [
+    {
+     "path": "org.ppsspp.ppsspp_119030000.apk",
+     "url": "https://f-droid.org/repo/org.ppsspp.ppsspp_119030000.apk",
+     "sha256": "44e1ecb9268702fb65adcee14cffb6cdc3607e87abcf409004c9bdb6b2543f6c",
+     "size": 41264596
+    }
+   ]
+  },
+  {
+   "id": "retroarch",
+   "name": "RetroArch",
+   "category": "Games",
+   "icon": "👾",
+   "kind": "apk",
+   "source": "fdroid",
+   "package": "com.retroarch",
+   "version": "1.22.2",
+   "description": "Emulators for old consoles",
+   "license": "GPL-3.0-only",
+   "min_sdk": 16,
+   "files": [
+    {
+     "path": "com.retroarch_1597175267.apk",
+     "url": "https://f-droid.org/repo/com.retroarch_1597175267.apk",
+     "sha256": "7120fd7a7f15b7a260366a8122c77070a80bc14bf28d34bc609439b2b52fdb64",
+     "size": 30940927
+    }
+   ]
+  },
+  {
+   "id": "python",
+   "name": "Python runtime",
+   "category": "System",
+   "kind": "runtime",
+   "version": "3.14.10",
+   "description": "Runs the panel and Hermes on tablets without root.",
+   "license": "PSF",
+   "files": [
+    {
+     "path": "android/store/runtime/python-armv7.tar.gz",
+     "sha256": "9c95017250e2c331a847f1a25c5187e5d457045e0a416039bd8d67a8c6c6a4d7",
+     "size": 10803434
+    },
+    {
+     "path": "android/store/runtime/busybox-armv7",
+     "sha256": "2b6c948da829c4eb46084f947316d7439607fff47eb8687c45330adb273c4540",
+     "size": 886344
+    }
+   ]
+  },
+  {
+   "id": "rootfs",
+   "name": "Linux root filesystem",
+   "category": "System",
+   "kind": "rootfs",
+   "version": "3.24.2",
+   "license": "Alpine Linux (various)",
+   "description": "Alpine mini root filesystem and proot for the optional Linux component.",
+   "files": [
+    {
+     "path": "android/store/runtime/alpine-minirootfs-3.24.2-armv7.tar.gz",
+     "sha256": "5552f1ef2398cee46ef2cf733f8f1258f39a77ad065dfd47282fc0df9fe1976c",
+     "size": 3180242
+    },
+    {
+     "path": "android/store/runtime/proot-armv7",
+     "sha256": "b8e9ba3cee103030611a8575883c78a05462800a84bdb449e71158852e136299",
+     "size": 512628
+    }
+   ]
+  }
+ ]
+}

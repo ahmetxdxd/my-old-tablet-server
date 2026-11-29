@@ -1,0 +1,13 @@
+# Scripts are pushed to the tablet as they are: a CRLF from a Windows checkout would break them
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+pc-core/mytablet/data/VncDatabase.optimized binary
+android/store/runtime/busybox-armv7 binary
+*.apk binary
+*.whl binary
+*.tar.gz binary
+*.mp4 binary
+*.jpg binary
+*.png binary

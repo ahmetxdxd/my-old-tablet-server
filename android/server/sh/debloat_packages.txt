@@ -1,0 +1,246 @@
+# Packages the debloater freezes (pm disable + pm block + force-stop). ONE list, used by apply and by restore.
+#
+# Never add these (on Samsung KitKat disabling them makes system_server's Watchdog reboot the tablet
+# every minute, or breaks the screen): com.android.systemui, com.android.providers.downloads,
+# com.android.providers.media, com.android.settings, the keyboard, Samsung's launcher and camera,
+# the file manager, the contacts/log providers, and com.android.providers.telephony.
+# Lines starting with # and blank lines are ignored.
+#
+# Packages are in groups the owner can turn on or off (Debloat tool, tablet debloat --groups).
+# A group starts with: ## group <id> <on|off>: <title>     on/off is whether it is chosen by default.
+
+## group google on: Google apps and services (Play Store, Maps, YouTube, Gmail, Chrome...)
+com.google.android.gms
+com.google.android.gsf
+com.google.android.gsf.login
+com.android.vending
+com.google.android.apps.maps
+com.google.android.apps.plus
+com.google.android.apps.magazines
+com.google.android.music
+com.google.android.gm
+com.google.android.play.games
+com.google.android.marvin.talkback
+com.google.android.setupwizard
+com.google.android.backuptransport
+com.google.android.onetimeinitializer
+com.google.android.configupdater
+com.google.android.syncadapters.contacts
+com.google.android.partnersetup
+com.google.android.feedback
+com.google.android.youtube
+com.google.android.videos
+com.google.android.talk
+com.google.android.apps.docs
+com.google.android.googlequicksearchbox
+com.google.android.keep
+com.google.android.calendar
+com.google.android.tag
+com.google.android.apps.books
+android.googleSearch.googleSearchWidget
+com.google.android.apps.photos
+com.google.android.tts
+com.android.chrome
+com.google.android.street
+com.google.android.apps.cloudprint
+com.google.android.apps.genie.geniewidget
+
+## group thirdparty on: Operator and preinstalled third-party apps (Turkcell, Facebook, Dropbox, Deezer...)
+com.tikle.turkcellGollerCepte
+com.turkcell.gncplay
+tr.com.turkcell.akillidepo
+com.ttech.android.onlineislem
+com.solidict.tatlidukkanim
+com.gazetekeyfi
+tr.com.fitwell.app
+com.facebook.katana
+cn.wps.moffice_eng
+com.towelapps.zigroo
+com.jiuzhangtech.sudoku
+flipboard.app
+com.deezer.android.partner
+deezer.android.app
+com.vlingo.midas
+com.dropbox.android
+
+## group vendor on: Manufacturer services and factory tools (Samsung, Vestel, Softwinner, Marvell)
+com.vestel.smartcenter
+com.softwinner.videotest
+com.softwinner.dragonfire
+com.softwinner.update
+com.softwinner.baseservice
+com.softwinner.explore
+com.sec.android.app.FlashBarService
+com.sec.android.pagebuddynotisvc
+com.samsung.android.app.gestureservice
+com.samsung.helphub
+com.sec.android.app.gamehub
+com.sec.android.app.samsungapps.widget
+com.sec.android.app.SamsungContentsAgent
+com.sec.msc.learninghub
+com.samsung.SMT
+com.sec.factory
+com.marvell.powergadget
+com.marvell.logtools
+com.marvell.adt
+com.marvell.mrvlaudiotools
+com.samsung.clipboardsaveservice
+com.sec.android.app.controlpanel
+com.samsung.android.app.assistantmenu
+com.sec.android.app.SecSetupWizard
+com.sec.android.app.samsungapps
+com.sec.android.app.billing
+com.samsung.voiceserviceplatform
+com.sec.android.app.samsungapps.una2
+com.osp.app.signin
+com.samsung.klmsagent
+com.sec.esdk.elm
+com.sec.android.service.cm
+
+## group cloud on: Cloud backup, sync, sharing and system updates over the air
+com.samsung.android.scloud.quota
+com.samsung.android.scloud.sync
+com.samsung.android.scloud.proxy.contacts
+com.samsung.android.scloud.backup
+com.samsung.android.scloud.proxy.snote
+com.samsung.android.scloud.proxy.calendar
+com.samsung.android.scloud.auth
+com.samsung.android.scloud.proxy.browser
+com.sec.android.cloudagent.dropboxoobe
+com.sec.spp.push
+com.sec.pcw.device
+com.sec.android.Kies
+com.wssnps
+com.wssyncmldm
+com.sec.android.fotaclient
+com.LocalFota
+com.fmm.dm
+com.fmm.ds
+com.smlds
+com.sec.android.allshare.service.fileshare
+com.sec.android.allshare.service.controlshare
+com.sec.android.allshare.service.mediashare
+com.sec.android.nearby.mediaserver
+com.sec.android.app.FileShareClient
+com.sec.android.app.FileShareServer
+com.sec.android.app.mediasync
+com.samsung.shareshot
+com.sec.pcw
+com.sec.chaton
+com.sec.chaton.provider
+com.samsung.groupcast
+com.sec.android.app.sns3
+
+## group decor on: Live wallpapers, daydreams and home-screen widgets
+com.android.noisefield
+com.android.magicsmoke
+com.android.galaxy4
+com.android.phasebeam
+com.android.wallpaper.holospiral
+com.sec.android.app.wallpaperchooser
+com.android.wallpapercropper
+com.android.wallpaper.livepicker
+com.android.dreams.basic
+com.android.dreams.phototable
+com.sec.android.daemonapp.ap.accuweather
+com.sec.android.widgetapp.at.hero.accuweather
+com.sec.android.widgetapp.at.hero.accuweather.widget
+com.sec.android.widgetapp.digitalclock
+com.sec.android.widgetapp.SPlannerAppWidget
+com.sec.android.daemonapp.ap.yahoonews
+com.sec.android.daemonapp.ap.yahoostock.stockclock
+com.sec.android.widgetapp.at.yahoostock.stockclock
+com.sec.android.widgetapp.memo
+com.sec.android.widgetapp.programmonitorwidget
+com.sec.android.widgetapp.dualclockdigital
+com.sec.android.widgetapp.webmanual
+com.setk.widget
+com.sec.android.widgetapp.ap.yahoonews
+com.sec.android.widgetapp.atag
+com.sec.android.app.storyalbumwidget
+
+## group phone on: Phone, SMS and SIM services (not needed on a Wi-Fi tablet)
+com.android.phone
+com.sec.phone
+com.sec.dsm.phone
+com.sec.phone.fake
+org.simalliance.openmobileapi.service
+com.sec.smartcard.manager
+com.android.smspush
+
+## group stock on: Stock apps: browser, mail, calendar, gallery, music, memo, office
+com.android.browser.provider
+com.android.providers.partnerbookmarks
+com.android.calendar
+com.android.providers.calendar
+com.android.email
+com.android.exchange
+com.android.browser
+com.sec.android.app.sbrowser
+com.sec.android.gallery3d
+com.sec.android.app.videoplayer
+com.samsung.everglades.video
+com.infraware.polarisoffice5
+com.infraware.polarisoffice5tablet
+com.sec.android.app.memo
+com.sec.android.app.clockpackage
+com.samsung.android.app.divx
+com.sec.android.SamsungDrmProvider
+com.sec.android.drmpopup
+com.sec.android.providers.tasks
+com.sec.android.app.popupcalculator
+com.sec.android.app.dictionary
+com.samsung.android.snote
+com.sec.android.app.videomaker
+com.samsung.app.playreadyui
+com.infraware.polarisviewer5
+com.sec.android.app.translator
+com.sec.android.app.voicerecorder
+com.sec.android.app.worldclock
+com.sec.android.app.music
+
+## group printing on: Printing and Bluetooth
+com.epson.mobilephone.samsungprintservice
+com.siso.app.genericprintservice
+com.android.printspooler
+com.sec.android.app.mobileprint
+com.siso.app.generic
+com.android.bluetooth
+com.sec.android.app.bluetoothtest
+
+## group apps off: Last everyday apps: clock, calculator, gallery, contacts, recorder, camera
+com.google.android.deskclock
+com.android.deskclock
+com.android.calculator2
+com.google.android.gallery3d
+com.android.gallery3d
+com.android.contacts
+com.android.soundrecorder
+com.google.android.GoogleCamera
+com.android.camera2
+com.android.providers.downloads.ui
+com.android.htmlviewer
+com.android.documentsui
+
+## group background off: More background services: music effects, backup, VPN and proxy helpers, face unlock...
+# Equaliser panel and music visualisations
+com.android.musicfx
+com.android.musicvis
+# Wallpaper files and the live wallpaper engine's picker
+com.android.wallpaper
+# adb and shared storage backups
+com.android.sharedstoragebackup
+com.android.backupconfirm
+# VPN prompt, automatic proxy scripts
+com.android.vpndialogs
+com.android.pacprocessor
+com.android.proxyhandler
+# Face unlock
+com.android.facelock
+
+## group launcher off: The tablet's own launcher (only while the panel is the home screen)
+com.android.launcher
+com.android.launcher2
+com.android.launcher3
+com.google.android.launcher
+com.cyanogenmod.trebuchet
